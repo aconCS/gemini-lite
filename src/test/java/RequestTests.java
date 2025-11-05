@@ -24,10 +24,12 @@ public class RequestTests {
     // URI size > 1024 bytes
     public void testLongURI(){
         StringBuilder sb = new StringBuilder();
-        String validURI = "gemini-lite://demo.svc.leastfixedpoint.nl/\r\n";
+        String validURI = "gemini-lite://demo.svc.leastfixedpoint.nl/";
         sb.append(validURI);
 
         while(sb.length()<=1026) sb.append("a");
+
+        sb.append("\r\n");
 
         InputStream in = new ByteArrayInputStream(sb.toString().getBytes());
 
