@@ -1,0 +1,23 @@
+package gemini_lite.io.replies;
+
+import gemini_lite.io.Reply;
+
+import java.io.IOException;
+import java.io.OutputStream;
+
+public class AuthReply extends Reply {
+
+    public AuthReply(int status, String errorMsg){
+        super(status, errorMsg);
+    }
+
+    @Override
+    public void format(OutputStream out) throws IOException {
+
+    }
+
+    @Override
+    public void handle(String state) {
+
+    }
+}

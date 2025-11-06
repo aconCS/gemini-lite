@@ -1,6 +1,6 @@
 package gemini_lite.io;
 
-import gemini_lite.exceptions.GeminiException;
+import gemini_lite.io.exceptions.GeminiException;
 
 import java.io.*;
 import java.net.URI;
@@ -29,8 +29,9 @@ public class Request implements Serializable {
     /**
      * Parse InputStream to a Request object
      * 1. MUST treat empty path the same as "/"
+     * 2. MUST be smaller than 1024 bytes
      */
-    public static Request parseFrom(InputStream in) throws IOException {
+    public static Request parse(InputStream in) throws IOException {
         ByteArrayOutputStream buffer = new ByteArrayOutputStream();
         int prev = -1;
         int curr;
@@ -95,9 +96,10 @@ public class Request implements Serializable {
         return uri;
     }
 
-    // Return request in Bytes for transport
-    public byte[] format() throws IOException {
-        return message.getBytes(StandardCharsets.UTF_8);
+    // Write message to provided OutputStream
+    public void format(OutputStream out) throws IOException {
+        out.write(message.getBytes(StandardCharsets.UTF_8));
+        out.flush();
     }
 
     // Return request as a string (CRLF included)
