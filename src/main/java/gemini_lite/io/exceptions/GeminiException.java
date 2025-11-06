@@ -10,10 +10,5 @@ public class GeminiException extends IOException {
         this.statusCode = errorCode;
     }
 
-    public GeminiException(int errorCode, String message, Throwable cause) {
-        super(message, cause);
-        this.statusCode = errorCode;
-    }
-
     public int getStatusCode() { return statusCode; }
 }

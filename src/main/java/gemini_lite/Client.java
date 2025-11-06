@@ -1,5 +1,7 @@
 package gemini_lite;
 
+import gemini_lite.io.Request;
+
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.PrintWriter;
@@ -12,7 +14,7 @@ public class Client {
 
     public static void main(String[] args) {
         if (args.length < 1){
-            System.err.println("Usage: java gemini_lite.Client <URL> [<input>]");
+            System.err.println("Usage: java target/bcs2110-2025.jar gemini_lite.Client <URL> [<input>]");
             System.exit(1);
         }
 
@@ -33,8 +35,8 @@ public class Client {
                 socket.setSoTimeout(5000);
 
                 OutputStream out = socket.getOutputStream();
-                PrintWriter writer =  new PrintWriter(out, true);
-                writer.println("Hello Server");
+                Request req = new Request(uri);
+                req.format(out);
             }
 
 

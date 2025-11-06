@@ -1,12 +1,11 @@
 package gemini_lite.io;
 
+import gemini_lite.engine.states.ClientState;
 import gemini_lite.io.exceptions.GeminiException;
 import gemini_lite.io.replies.*;
 
 import java.io.*;
-import java.net.URI;
 import java.net.URISyntaxException;
-import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 
 public abstract class Reply {
@@ -28,24 +27,24 @@ public abstract class Reply {
      * @throws IOException
      */
     public static Reply parse(InputStream in) throws IOException, URISyntaxException {
-        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
-        int prev = -1;
-        int curr;
+        ByteArrayOutputStream headerBytes = new ByteArrayOutputStream();
+        int prevByte = -1;
+        int currByte;
 
-        while ((curr = in.read()) != -1) {
-            if (prev == '\r' && curr == '\n') {
-                // Prevents writing CRLF to buffer
+        while ((currByte = in.read()) != -1) {
+            if (prevByte == '\r' && currByte == '\n') {
+                // Prevents writing CRLF to headerBytes
                 break;
             }
-            buffer.write(curr);
-            prev = curr;
+            headerBytes.write(currByte);
+            prevByte = currByte;
         }
-        // Check if curr pointer has reached EOF
-        if (curr == -1){
+        // Check if currByte pointer has reached EOF
+        if (currByte == -1){
             throw new GeminiException(59, "Missing CRLF sequence");
         }
 
-        String header = buffer.toString(StandardCharsets.UTF_8);
+        String header = headerBytes.toString(StandardCharsets.UTF_8);
         if (header == null ||  header.length() < 2){
             throw new GeminiException(59, "Header is too short");
         }
@@ -69,18 +68,21 @@ public abstract class Reply {
 
         int category = status / 10;
 
-        ByteArrayOutputStream bodyBuffer = new ByteArrayOutputStream();
-        byte[] buf = new byte[1024];
-        int n;
-        while ((n = in.read(buf)) != -1) {
-            bodyBuffer.write(buf, 0, n);
-        }
+        byte[] bodyArray = new byte[0];
 
-        String body = bodyBuffer.toString(StandardCharsets.UTF_8);
+        if (category == 2){
+            ByteArrayOutputStream bodyBytes = new ByteArrayOutputStream();
+            byte[] buf = new byte[1024];
+            int n;
+            while ((n = in.read(buf)) != -1) {
+                bodyBytes.write(buf, 0, n);
+            }
+            bodyArray = bodyBytes.toByteArray();
+        }
 
         return switch (category) {
             case 1 -> new InputReply(status, metadata);
-            case 2 -> new SuccessReply(status, metadata, body);
+            case 2 -> new SuccessReply(status, metadata, bodyArray);
             case 3 -> new RedirectReply(status, metadata);
             case 4 -> new TempFailReply(status, metadata);
             case 5 -> new PermFailReply(status, metadata);
@@ -89,6 +91,12 @@ public abstract class Reply {
         };
     }
 
+    protected void writeHeader(OutputStream out) throws IOException {
+        String header = status + " " + (meta != null ? meta : "") + "\r\n";
+        out.write(header.getBytes(StandardCharsets.UTF_8));
+    }
+
+
     // Getter methods
     public int getStatus() { return status; }
     public String getMeta() { return meta; }
@@ -96,5 +104,5 @@ public abstract class Reply {
     public abstract void format(OutputStream out) throws IOException;
 
     // TODO: Decide how the state will be passed to the handle method
-    public abstract void handle(String state);
+    public abstract void handle(ClientState state);
 }

@@ -1,5 +1,6 @@
 package gemini_lite.io.replies;
 
+import gemini_lite.engine.states.ClientState;
 import gemini_lite.io.Reply;
 
 import java.io.IOException;
@@ -22,11 +23,11 @@ public class RedirectReply extends Reply {
 
     @Override
     public void format(OutputStream out) throws IOException {
-
+        writeHeader(out);
     }
 
     @Override
-    public void handle(String state) {
+    public void handle(ClientState state) {
 
     }
 }

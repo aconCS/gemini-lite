@@ -1,25 +1,29 @@
 package gemini_lite.io.replies;
 
+import gemini_lite.engine.states.ClientState;
 import gemini_lite.io.Reply;
 
 import java.io.IOException;
 import java.io.OutputStream;
 
 public class SuccessReply extends Reply {
-    String body;
+    private final byte[] body;
 
-    public SuccessReply(int status, String mime, String body){
+    public SuccessReply(int status, String mime, byte[] body){
         super(status, mime);
         this.body = body;
     }
 
     @Override
     public void format(OutputStream out) throws IOException {
-
+        writeHeader(out);
+        if (body != null && body.length > 0){
+            out.write(body);
+        }
     }
 
     @Override
-    public void handle(String state) {
+    public void handle(ClientState state) {
 
     }
 }

@@ -2,6 +2,7 @@ package gemini_lite.io;
 
 import gemini_lite.io.exceptions.GeminiException;
 
+import javax.xml.xpath.XPath;
 import java.io.*;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -11,13 +12,9 @@ public class Request implements Serializable {
     private final URI uri;
     private final String message; // CRLF wrapped uri
 
+
     /**
      * Construct a Gemini Lite request from InputStream
-     * Constraints:
-     * <p></p>
-     * 1. MUST reject requests with URI exceeding 1024 bytes.
-     * 2. MUST reject request with userinfo option.
-     * 3. MUST NOT send fragment as part of request
      * @param uri
      *
      */
