@@ -86,7 +86,6 @@ public abstract class Reply {
             case 3 -> new RedirectReply(status, metadata);
             case 4 -> new TempFailReply(status, metadata);
             case 5 -> new PermFailReply(status, metadata);
-            case 6 -> new AuthReply(status, metadata);
             default -> throw new GeminiException(50, "Unknown status code: " + status);
         };
     }

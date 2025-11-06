@@ -1,5 +1,6 @@
 package gemini_lite;
 
+import gemini_lite.io.Reply;
 import gemini_lite.io.Request;
 import gemini_lite.io.exceptions.GeminiException;
 
@@ -18,6 +19,7 @@ public class Server {
 
         String directory = args[0];
         int port = args.length > 1 ? Integer.parseInt(args[1]) : GEMINI_LITE_PORT;
+
         Server server = new Server();
         server.run(directory, port);
     }
@@ -26,14 +28,10 @@ public class Server {
         try (ServerSocket serverSocket = new ServerSocket(port)){
             System.out.println("gemini_lite.Server started. Listening on port " + port + "...");
             Socket socket = serverSocket.accept();
-            System.out.println("Client connected on port " + port + ".");
-            boolean flag = true;
-            while(flag){
-                // TODO: temporary implementation before state machine is introduced.
-                Request req  = Request.parse(socket.getInputStream());
-                System.out.println(req);
-            }
-            System.out.println("exiting hehe");
+            System.out.println("Client connected.");
+
+            Request req  = Request.parse(socket.getInputStream());
+            Reply reply = Reply.parse()
         } catch (IOException e) {
             throw new GeminiException(59, "Haven't decided what exception to throw yet");
         }

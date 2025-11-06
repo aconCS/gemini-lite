@@ -1,8 +1,10 @@
 package gemini_lite;
 
+import gemini_lite.io.Reply;
 import gemini_lite.io.Request;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.net.Socket;
@@ -33,9 +35,11 @@ public class Client {
 
             try (Socket socket = new Socket(host, port)) {
                 socket.setSoTimeout(5000);
-
                 OutputStream out = socket.getOutputStream();
+                InputStream in = socket.getInputStream();
+
                 Request req = new Request(uri);
+
                 req.format(out);
             }
 
