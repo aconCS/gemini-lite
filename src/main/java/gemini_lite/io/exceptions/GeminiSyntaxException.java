@@ -5,7 +5,7 @@ import java.io.IOException;
 public class GeminiException extends IOException {
     private final int statusCode;
 
-    public GeminiException(int errorCode, String message) {
+    public GeminiSyntaxException(int errorCode, String message) {
         super(message);
         this.statusCode = errorCode;
     }
