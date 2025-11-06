@@ -1,7 +1,7 @@
 package gemini_lite.io;
 
 import gemini_lite.engine.states.ClientState;
-import gemini_lite.io.exceptions.GeminiException;
+import gemini_lite.io.exceptions.GeminiSyntaxException;
 import gemini_lite.io.replies.*;
 
 import java.io.*;
@@ -26,7 +26,7 @@ public abstract class Reply {
      * @return Reply containing status + meta + body(if status = 20)
      * @throws IOException
      */
-    public static Reply parse(InputStream in) throws IOException, URISyntaxException {
+    public static Reply parse(InputStream in) throws IOException {
         ByteArrayOutputStream headerBytes = new ByteArrayOutputStream();
         int prevByte = -1;
         int currByte;
@@ -41,21 +41,21 @@ public abstract class Reply {
         }
         // Check if currByte pointer has reached EOF
         if (currByte == -1){
-            throw new GeminiException(59, "Missing CRLF sequence");
+            throw new GeminiSyntaxException(59, "Missing CRLF sequence");
         }
 
         String header = headerBytes.toString(StandardCharsets.UTF_8);
         if (header == null ||  header.length() < 2){
-            throw new GeminiException(59, "Header is too short");
+            throw new GeminiSyntaxException(59, "Header is too short");
         }
 
         if (header.charAt(0) == '\uFEFF') {
-            throw new GeminiException(59, "Header MUST NOT start with Byte Order Mark");
+            throw new GeminiSyntaxException(59, "Header MUST NOT start with Byte Order Mark");
         }
 
         String[] parts = header.split(" ",2);
         if (parts.length < 2) {
-            throw new GeminiException(59, "Missing metadata in header");
+            throw new GeminiSyntaxException(59, "Missing metadata in header");
         }
         String metadata = parts[1];
 
@@ -63,7 +63,7 @@ public abstract class Reply {
         try {
             status = Integer.parseInt(header.substring(0,2));
         } catch (NumberFormatException e) {
-            throw new GeminiException(59, "Invalid status code format. Expected format (1-6 DIGIT), e.g. '20'");
+            throw new GeminiSyntaxException(59, "Invalid status code format. Expected format (1-6 DIGIT), e.g. '20'");
         }
 
         int category = status / 10;
@@ -86,7 +86,7 @@ public abstract class Reply {
             case 3 -> new RedirectReply(status, metadata);
             case 4 -> new TempFailReply(status, metadata);
             case 5 -> new PermFailReply(status, metadata);
-            default -> throw new GeminiException(50, "Unknown status code: " + status);
+            default -> throw new GeminiSyntaxException(50, "Unknown status code: " + status);
         };
     }
 

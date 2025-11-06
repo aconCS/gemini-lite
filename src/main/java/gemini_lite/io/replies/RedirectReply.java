@@ -2,6 +2,7 @@ package gemini_lite.io.replies;
 
 import gemini_lite.engine.states.ClientState;
 import gemini_lite.io.Reply;
+import gemini_lite.io.exceptions.GeminiSyntaxException;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -16,9 +17,13 @@ public class RedirectReply extends Reply {
      * @param status
      * @param uriString
      */
-    public RedirectReply(int status, String uriString) throws URISyntaxException {
+    public RedirectReply(int status, String uriString) throws GeminiSyntaxException {
         super(status, uriString);
-        this.referenceURI = new URI(uriString);
+        try {
+            this.referenceURI = new URI(uriString);
+        } catch (URISyntaxException e){
+            throw new GeminiSyntaxException(59, "Failed to parse URL");
+        }
     }
 
     @Override

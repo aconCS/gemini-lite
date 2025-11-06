@@ -1,10 +1,13 @@
 package gemini_lite;
 
-import gemini_lite.io.Reply;
 import gemini_lite.io.Request;
-import gemini_lite.io.exceptions.GeminiException;
+import gemini_lite.io.exceptions.GeminiSyntaxException;
+import gemini_lite.io.replies.TempFailReply;
 
+import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 
@@ -20,20 +23,65 @@ public class Server {
         String directory = args[0];
         int port = args.length > 1 ? Integer.parseInt(args[1]) : GEMINI_LITE_PORT;
 
-        Server server = new Server();
-        server.run(directory, port);
+        File rootDir = new File(directory);
+        validateDirectory(rootDir);
+
+
+        try {
+            new Server().run(rootDir, port);
+        } catch (IOException e){
+            System.err.println("Fatal: Could not start server on port - " + port + "." + e.getMessage());
+            System.exit(1);
+        }
     }
 
-    private void run(String directory, int port) throws IOException {
+    private void run(File directory, int port) throws IOException {
         try (ServerSocket serverSocket = new ServerSocket(port)){
             System.out.println("gemini_lite.Server started. Listening on port " + port + "...");
-            Socket socket = serverSocket.accept();
-            System.out.println("Client connected.");
 
-            Request req  = Request.parse(socket.getInputStream());
-            Reply reply = Reply.parse()
+            while(true){
+                Socket socket = serverSocket.accept();
+                new Thread(() -> handleClient(socket, directory)).start();
+            }
         } catch (IOException e) {
-            throw new GeminiException(59, "Haven't decided what exception to throw yet");
+            System.err.println("Fatal: Could not bind server to port -> " + port);
+            System.exit(1);
+        }
+    }
+
+    private void handleClient(Socket socket, File rootDir) {
+        try (InputStream in = socket.getInputStream();
+             OutputStream out = socket.getOutputStream()){
+
+            try {
+                Request req = Request.parse(in);
+                System.out.println("Incoming Request -> " + req);
+
+                // TODO: ACTUALLY HANDLE VALID REQUESTS
+            } catch (GeminiSyntaxException e) {
+                System.err.println("Protocol error from " + socket.getInetAddress() + "-> " + e.getMessage());
+                new TempFailReply(e.getStatusCode(), e.getMessage()).format(out);
+            } catch (IOException e) {
+                System.err.println("I/O error from " + socket.getInetAddress() + "-> " + e.getMessage());
+                new TempFailReply(40, "Temporary server error").format(out);
+            }
+        } catch (IOException e) {
+            System.err.println("Error: Could not connect to client." + e.getMessage());
+        }
+    }
+
+    private static void validateDirectory(File rootDir){
+        if(!rootDir.exists()){
+            System.err.println("Error: specified directory does not exist -> " + rootDir);
+            System.exit(1);
+        }
+        if(!rootDir.isDirectory()){
+            System.err.println("Error: specified path is not a directory -> " + rootDir);
+            System.exit(1);
+        }
+        if(!rootDir.canRead()) {
+            System.err.println("Error: cannot read specified directory -> " + rootDir);
+            System.exit(1);
         }
     }
 }

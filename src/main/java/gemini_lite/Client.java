@@ -2,6 +2,7 @@ package gemini_lite;
 
 import gemini_lite.io.Reply;
 import gemini_lite.io.Request;
+import gemini_lite.io.exceptions.GeminiSyntaxException;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -10,6 +11,7 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.rmi.ServerError;
 
 public class Client {
     private static final int GEMINI_LITE_PORT = 1958;
@@ -29,7 +31,7 @@ public class Client {
             int port = uri.getPort() == -1 ? GEMINI_LITE_PORT : uri.getPort();
 
             if (host == null){
-                System.err.println("Invalid Gemini URL: " + urlString + "host not found");
+                System.err.println("Invalid Gemini URL: " + urlString + ". Host not found");
                 System.exit(1);
             }
 
@@ -39,13 +41,23 @@ public class Client {
                 InputStream in = socket.getInputStream();
 
                 Request req = new Request(uri);
-
                 req.format(out);
+
+                Reply reply = Reply.parse(in);
+                System.out.println(reply);
+            } catch (GeminiSyntaxException e) {
+                System.err.println("Protocol error " + e.getMessage());
+                System.exit(1);
+            } catch (IOException e) {
+                System.err.println("Network error: " + e.getMessage());
+                System.exit(1);
             }
+        } catch (URISyntaxException e) {
+            System.err.println("Invalid URL:  " + e.getMessage());
 
-
-        } catch (URISyntaxException | IOException e) {
-            throw new RuntimeException(e);
+        } catch (Exception e) {
+            System.err.println("Unexpected error: " + e);
+            System.exit(1);
         }
     }
 }

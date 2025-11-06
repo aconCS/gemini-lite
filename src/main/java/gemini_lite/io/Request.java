@@ -1,8 +1,7 @@
 package gemini_lite.io;
 
-import gemini_lite.io.exceptions.GeminiException;
+import gemini_lite.io.exceptions.GeminiSyntaxException;
 
-import javax.xml.xpath.XPath;
 import java.io.*;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -47,7 +46,7 @@ public class Request implements Serializable {
                     try{
                         uri = new URI(uri.getScheme(), uri.getAuthority(), "/", uri.getQuery(), null);
                     } catch (URISyntaxException e){
-                        throw new GeminiException(59, "Failed to normalize URI's path");
+                        throw new GeminiSyntaxException(59, "Failed to normalize URI's path");
                     }
                 }
 
@@ -59,10 +58,10 @@ public class Request implements Serializable {
 
             // Ensure URI is smalled than 1024 bytes
             if (buffer.size() > 1024) {
-                throw new GeminiException(59, "Request exceeds 1024 bytes");
+                throw new GeminiSyntaxException(59, "Request exceeds 1024 bytes");
             }
         }
-        throw new GeminiException(59, "Missing CRLF sequence");
+        throw new GeminiSyntaxException(59, "Missing CRLF sequence");
     }
 
 
@@ -75,16 +74,16 @@ public class Request implements Serializable {
      * 4. Ensure gemini scheme is being used.
      * @param uri URI to be validated
      */
-    private static void validateURI (URI uri) throws GeminiException {
+    private static void validateURI (URI uri) throws GeminiSyntaxException {
         if (uri.getUserInfo() != null) {
-            throw new GeminiException(59, "URI must not contain userinfo");
+            throw new GeminiSyntaxException(59, "URI must not contain userinfo");
         }
         if (uri.getFragment() != null) {
-            throw new GeminiException(59, "URI must not contain fragment");
+            throw new GeminiSyntaxException(59, "URI must not contain fragment");
         }
 
         if (!"gemini-lite".equalsIgnoreCase(uri.getScheme())) {
-            throw new GeminiException(59, "Invalid scheme (expected gemini-lite)");
+            throw new GeminiSyntaxException(59, "Invalid scheme (expected gemini-lite)");
         }
     }
 
