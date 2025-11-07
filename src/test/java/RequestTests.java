@@ -1,4 +1,4 @@
-import gemini_lite.io.exceptions.GeminiException;
+import gemini_lite.io.exceptions.GeminiSyntaxException;
 import gemini_lite.io.Request;
 import org.junit.jupiter.api.Test;
 
@@ -31,7 +31,7 @@ public class RequestTests {
 
         InputStream stream = new ByteArrayInputStream(sb.toString().getBytes());
 
-        GeminiException longURIException = assertThrows(GeminiException.class, () -> {
+        GeminiSyntaxException longURIException = assertThrows(GeminiSyntaxException.class, () -> {
             Request.parse(stream);
         });
         // Question for Dr. Tony because these unit tests are dependent on the Exception Implementation
@@ -44,7 +44,7 @@ public class RequestTests {
         String validURI = "gemini-lite://acon:psswd@demo.svc.leastfixedpoint.nl/\r\n";
         InputStream stream = new ByteArrayInputStream(validURI.getBytes());
 
-        GeminiException longURIException = assertThrows(GeminiException.class, () -> {
+        GeminiSyntaxException longURIException = assertThrows(GeminiSyntaxException.class, () -> {
             Request.parse(stream);
         });
         // Question for Dr. Tony because these unit tests are dependent on the Exception Implementation
@@ -58,7 +58,7 @@ public class RequestTests {
         String validURI = "gemini-lite://demo.svc.leastfixedpoint.nl#iamafragment/\r\n";
         InputStream stream = new ByteArrayInputStream(validURI.getBytes());
 
-        GeminiException longURIException = assertThrows(GeminiException.class, () -> {
+        GeminiSyntaxException longURIException = assertThrows(GeminiSyntaxException.class, () -> {
             Request.parse(stream);
         });
         // Question for Dr. Tony because these unit tests are dependent on the Exception Implementation

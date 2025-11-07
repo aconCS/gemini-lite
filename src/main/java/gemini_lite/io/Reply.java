@@ -39,6 +39,7 @@ public abstract class Reply {
             headerBytes.write(currByte);
             prevByte = currByte;
         }
+
         // Check if currByte pointer has reached EOF
         if (currByte == -1){
             throw new GeminiSyntaxException(59, "Missing CRLF sequence");
@@ -92,7 +93,9 @@ public abstract class Reply {
 
     protected void writeHeader(OutputStream out) throws IOException {
         String header = status + " " + (meta != null ? meta : "") + "\r\n";
+        System.out.println("Sending header bytes: " + header);
         out.write(header.getBytes(StandardCharsets.UTF_8));
+        out.flush();
     }
 
 

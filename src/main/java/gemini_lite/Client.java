@@ -11,6 +11,7 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.nio.charset.StandardCharsets;
 import java.rmi.ServerError;
 
 public class Client {
@@ -43,10 +44,15 @@ public class Client {
                 Request req = new Request(uri);
                 req.format(out);
 
+                /** THIS WILL TRIGGER PROTOCOL EXCEPTION SINCE I
+                 * DO NOT ACTUALLY RETURN A REPLY FROM SERVER YET
+                 * INPUT STREAM IS EMPTY THEREFORE NO CRLF
+                 */
                 Reply reply = Reply.parse(in);
                 System.out.println(reply);
+
             } catch (GeminiSyntaxException e) {
-                System.err.println("Protocol error " + e.getMessage());
+                System.err.println("Protocol error: " + e.getMessage());
                 System.exit(1);
             } catch (IOException e) {
                 System.err.println("Network error: " + e.getMessage());
