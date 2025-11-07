@@ -32,6 +32,11 @@ public class RedirectReply extends Reply {
     }
 
     @Override
+    public String toString() {
+        return "";
+    }
+
+    @Override
     public void handle(ClientState state) {
 
     }

@@ -5,6 +5,8 @@ import gemini_lite.io.Reply;
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 
 public class SuccessReply extends Reply {
     private final byte[] body;
@@ -20,6 +22,15 @@ public class SuccessReply extends Reply {
         if (body != null && body.length > 0){
             out.write(body);
         }
+    }
+
+    @Override
+    public String toString() {
+        return getBody();
+    }
+
+    public String getBody(){
+        return new String(body, StandardCharsets.UTF_8);
     }
 
     @Override

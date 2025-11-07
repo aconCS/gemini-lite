@@ -18,6 +18,11 @@ public class InputReply extends Reply {
     }
 
     @Override
+    public String toString() {
+        return "";
+    }
+
+    @Override
     public void handle(ClientState state) {
 
     }

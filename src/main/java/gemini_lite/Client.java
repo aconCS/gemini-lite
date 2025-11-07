@@ -3,16 +3,14 @@ package gemini_lite;
 import gemini_lite.io.Reply;
 import gemini_lite.io.Request;
 import gemini_lite.io.exceptions.GeminiSyntaxException;
+import gemini_lite.io.replies.SuccessReply;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.io.PrintWriter;
 import java.net.Socket;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.nio.charset.StandardCharsets;
-import java.rmi.ServerError;
 
 public class Client {
     private static final int GEMINI_LITE_PORT = 1958;
@@ -45,11 +43,12 @@ public class Client {
                 req.format(out);
 
                 /** THIS WILL TRIGGER PROTOCOL EXCEPTION SINCE I
-                 * DO NOT ACTUALLY RETURN A REPLY FROM SERVER YET
+                 * DO NOT ACTUALLY RETURN A REPLY FROM SERVER ON SUCCESS
                  * INPUT STREAM IS EMPTY THEREFORE NO CRLF
                  */
                 Reply reply = Reply.parse(in);
                 System.out.println(reply);
+
 
             } catch (GeminiSyntaxException e) {
                 System.err.println("Protocol error: " + e.getMessage());

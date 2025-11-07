@@ -11,7 +11,6 @@ public class Request implements Serializable {
     private final URI uri;
     private final String message; // CRLF wrapped uri
 
-
     /**
      * Construct a Gemini Lite request from InputStream
      * @param uri
@@ -49,7 +48,6 @@ public class Request implements Serializable {
                         throw new GeminiSyntaxException(59, "Failed to normalize URI's path");
                     }
                 }
-
                 return new Request(uri);
             }
 
@@ -63,7 +61,6 @@ public class Request implements Serializable {
         }
         throw new GeminiSyntaxException(59, "Missing CRLF sequence");
     }
-
 
     /**
      * Validates URI based on Gemini's constraints

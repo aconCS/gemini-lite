@@ -105,6 +105,9 @@ public abstract class Reply {
 
     public abstract void format(OutputStream out) throws IOException;
 
+
+    public abstract String toString();
+
     // TODO: Decide how the state will be passed to the handle method
     public abstract void handle(ClientState state);
 }
