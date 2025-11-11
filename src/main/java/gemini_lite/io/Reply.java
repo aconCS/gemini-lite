@@ -1,6 +1,5 @@
 package gemini_lite.io;
 
-import gemini_lite.engine.states.ClientState;
 import gemini_lite.io.exceptions.GeminiSyntaxException;
 import gemini_lite.io.replies.*;
 
@@ -107,7 +106,4 @@ public abstract class Reply {
 
 
     public abstract String toString();
-
-    // TODO: Decide how the state will be passed to the handle method
-    public abstract void handle(ClientState state);
 }

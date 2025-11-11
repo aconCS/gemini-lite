@@ -10,10 +10,5 @@ public class GeminiSyntaxException extends IOException {
         this.statusCode = errorCode;
     }
 
-    public GeminiSyntaxException(int errorCode, String message, Throwable cause) {
-        super(message);
-        this.statusCode = errorCode;
-    }
-
     public int getStatusCode() { return statusCode; }
 }

@@ -21,8 +21,4 @@ public class InputReply extends Reply {
         return "";
     }
 
-    @Override
-    public void handle(ClientState state) {
-
-    }
 }

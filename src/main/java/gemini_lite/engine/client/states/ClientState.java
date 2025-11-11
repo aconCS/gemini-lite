@@ -1,4 +1,8 @@
 package gemini_lite.engine.client.states;
 
-public class ClientState {
+import gemini_lite.engine.client.ClientContext;
+
+public interface ClientState {
+    void handle(ClientContext ctx);
+    ClientState next(ClientContext ctx);
 }

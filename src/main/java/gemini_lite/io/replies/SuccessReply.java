@@ -1,6 +1,5 @@
 package gemini_lite.io.replies;
 
-import gemini_lite.engine.states.ClientState;
 import gemini_lite.io.Reply;
 
 import java.io.IOException;
@@ -26,15 +25,11 @@ public class SuccessReply extends Reply {
 
     @Override
     public String toString() {
-        return getBody();
-    }
-
-    public String getBody(){
         return new String(body, StandardCharsets.UTF_8);
     }
 
-    @Override
-    public void handle(ClientState state) {
-
+    public byte[] getBody(){
+        return body;
     }
+
 }

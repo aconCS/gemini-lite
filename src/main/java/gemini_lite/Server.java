@@ -43,7 +43,7 @@ public class Server {
 
     private void run(File directory, int port) throws IOException {
         try (ServerSocket serverSocket = new ServerSocket(port)){
-            System.out.println("gemini_lite.Server started. Listening on port " + port + "...");
+            System.out.println("gemini_lite.Server started. Listening on port " + port + "...\n");
 
             while(true){
                 Socket socket = serverSocket.accept();
