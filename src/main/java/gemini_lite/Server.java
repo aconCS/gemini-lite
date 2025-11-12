@@ -11,6 +11,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.nio.file.Files;
@@ -19,7 +20,7 @@ import java.util.Scanner;
 public class Server {
     private static final int GEMINI_LITE_PORT = 1958;
 
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args)  {
         if (args.length < 1){
             System.err.println("Usage: java target/bcs2110-2025.jar gemini_lite.Server <directory> [<port>]");
             System.exit(1);
