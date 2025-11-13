@@ -1,7 +1,6 @@
 package gemini_lite.engine.client.states;
 
 import gemini_lite.engine.client.ClientContext;
-import gemini_lite.engine.client.ClientEngine;
 import gemini_lite.io.Reply;
 
 import java.io.Console;
