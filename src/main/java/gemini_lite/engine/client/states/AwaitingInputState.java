@@ -25,9 +25,9 @@ public class AwaitingInputState implements ClientState {
             }
 
             if (reply.getStatus() == 11){
-                input = Arrays.toString(console.readPassword("Input: "));
+                input = Arrays.toString(console.readPassword(reply.getMeta()));
             } else {
-                input = console.readLine("Input: ");
+                input = console.readLine(reply.getMeta());
             }
             ctx.setUserInput(input);
         }
