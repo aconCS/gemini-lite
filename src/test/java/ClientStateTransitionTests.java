@@ -17,4 +17,5 @@
  * </ul>
  */
 public class ClientStateTransitionTests {
+
 }

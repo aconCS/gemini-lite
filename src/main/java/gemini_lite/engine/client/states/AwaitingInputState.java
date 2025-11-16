@@ -35,6 +35,7 @@ public class AwaitingInputState implements ClientState {
         try {
             // I could have used the input variable, but my brain won't let me
             // I'll call ctx.getUserInput() to make sure it's up to date. (sanity check)
+            // TODO: Write unit test that will check this logic
             URI uri = new URI(ctx.getUserInput());
             ctx.setUri(uri);
         } catch (URISyntaxException e ){

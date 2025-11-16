@@ -1,0 +1,76 @@
+[
+  {
+    "type": "Client",
+    "name": "",
+    "url": "",
+    "transactions": "",
+    "exitcode": 0,
+    "stdout": "",
+    "justification": ""
+  },
+  {
+    "type": "Client",
+    "name": "",
+    "url": "",
+    "transactions": "",
+    "exitcode": 0,
+    "stdout": "",
+    "justification": ""
+  },
+  {
+    "type": "Client",
+    "name": "",
+    "url": "",
+    "transactions": "",
+    "exitcode": 0,
+    "stdout": "",
+    "justification": ""
+  },
+  {
+    "type": "Client",
+    "name": "",
+    "url": "",
+    "transactions": "",
+    "exitcode": 0,
+    "stdout": "",
+    "justification": ""
+  },
+  {
+    "type": "Server",
+    "name": "",
+    "documents": "",
+    "request": "",
+    "reply_regex": "",
+    "body": "",
+    "justification": ""
+  },
+  {
+    "type": "Server",
+    "name": "",
+    "documents": "",
+    "request": "",
+    "reply_regex": "",
+    "body": "",
+    "justification": ""
+  },
+  {
+    "type": "Server",
+    "name": "",
+    "documents": "",
+    "request": "",
+    "reply_regex": "",
+    "body": "",
+    "justification": ""
+  },
+  {
+    "type": "Server",
+    "name": "",
+    "documents": "",
+    "request": "",
+    "reply_regex": "",
+    "body": "",
+    "justification": ""
+  },
+  {},
+  {}
+]

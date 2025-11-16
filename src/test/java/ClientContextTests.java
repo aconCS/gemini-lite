@@ -3,5 +3,5 @@
  * While handling Client States variables inside context are being modified, these unit tests are written to ensure
  * that they behave as expected
  */
- class ContextTests {
+ class ClientContextTests {
 }

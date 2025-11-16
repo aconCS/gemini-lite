@@ -92,6 +92,7 @@ public class Server {
             System.exit(1);
         }
         if(!rootDir.isDirectory()){
+            // TODO: Change this to just printing in a Success Reply all the links in the directory
             System.err.println("Error: specified path is not a directory -> " + rootDir);
             System.exit(1);
         }
