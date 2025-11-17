@@ -8,9 +8,8 @@ import java.io.OutputStream;
 
 public class PermFailReply extends Reply {
 
-    public PermFailReply(int status, String errorMsg) throws GeminiSyntaxException {
+    public PermFailReply(int status, String errorMsg) {
         super(status, errorMsg);
-        throw new GeminiSyntaxException(59, errorMsg);
     }
 
     @Override

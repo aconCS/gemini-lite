@@ -6,6 +6,8 @@ import gemini_lite.io.exceptions.GeminiSyntaxException;
 import gemini_lite.io.replies.PermFailReply;
 import gemini_lite.io.replies.SuccessReply;
 import gemini_lite.io.replies.TempFailReply;
+import gemini_lite.util.FileSystemRequestHandler;
+import gemini_lite.util.RequestHandler;
 
 import java.io.File;
 import java.io.IOException;
@@ -13,9 +15,12 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.URI;
 import java.nio.file.Files;
+import java.nio.file.Paths;
 
 public class Server {
+
     private static final int GEMINI_LITE_PORT = 1958;
 
     public static void main(String[] args)  {
@@ -30,7 +35,6 @@ public class Server {
         File rootDir = new File(directory);
         System.err.println(rootDir.getAbsolutePath());
         validateDirectory(rootDir);
-
 
         try {
             new Server().run(rootDir, port);
@@ -62,16 +66,9 @@ public class Server {
                 Request req = Request.parse(in);
                 System.out.println("Incoming Request -> " + req);
 
-                // TODO: ACTUALLY HANDLE VALID REQUESTS
-                String relativePath = rootDir.getPath() + req.getUri().getPath();
-                System.err.println(relativePath);
-                File targetFile = new File(relativePath);
-                if (!targetFile.exists()){
-                    new PermFailReply(50, "Error: File not found -> " + targetFile.getPath());
-                }
+                RequestHandler requestHandler = new FileSystemRequestHandler(rootDir.toPath());
+                Reply reply = requestHandler.handle(req);
 
-                byte[] body = Files.readAllBytes(targetFile.toPath());
-                Reply reply = new SuccessReply(20, "text/gemini", body);
                 reply.format(out);
 
             } catch (GeminiSyntaxException e) {
@@ -92,7 +89,6 @@ public class Server {
             System.exit(1);
         }
         if(!rootDir.isDirectory()){
-            // TODO: Change this to just printing in a Success Reply all the links in the directory
             System.err.println("Error: specified path is not a directory -> " + rootDir);
             System.exit(1);
         }
