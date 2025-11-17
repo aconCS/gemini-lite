@@ -14,28 +14,27 @@ import java.nio.file.Paths;
 
 public class FileSystemRequestHandler implements RequestHandler {
 
-
     private final Path root;
 
     public FileSystemRequestHandler(Path root){
         this.root = root.normalize().toAbsolutePath();
     }
 
-    /**
-     *
-     * @param request
-     * @return
-     */
     @Override
     public Reply handle(Request request) {
         URI uri = request.getUri();
 
-        Path path = Paths.get(uri.getPath());
+        // Make path relative to root and normalize to help notice if malicious client tries to escape root path
+        String rawPath = uri.getPath();
 
-        // Validate request path
+        if (rawPath.startsWith("/")){
+            rawPath = rawPath.substring(1);
+        }
 
-        // Normalize to help notice if malicious client tries to escape root path
-        path = path.toAbsolutePath().normalize();
+        Path path = root.resolve(rawPath).normalize();
+
+        System.err.println(root);
+        System.err.println(path);
 
         // Check if root has been escaped
         if (!path.startsWith(root)){

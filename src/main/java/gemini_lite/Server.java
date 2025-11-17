@@ -3,8 +3,6 @@ package gemini_lite;
 import gemini_lite.io.Reply;
 import gemini_lite.io.Request;
 import gemini_lite.io.exceptions.GeminiSyntaxException;
-import gemini_lite.io.replies.PermFailReply;
-import gemini_lite.io.replies.SuccessReply;
 import gemini_lite.io.replies.TempFailReply;
 import gemini_lite.util.FileSystemRequestHandler;
 import gemini_lite.util.RequestHandler;
@@ -15,9 +13,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.net.URI;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 
 public class Server {
 

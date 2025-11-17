@@ -28,7 +28,7 @@ public class ProcessingReplyState implements ClientState {
         */
         String meta = reply.getMeta();
         if (status >= 40) {
-            System.err.println("Status: " + status + "\n Error: " + meta);
+            System.err.println("Status: " + status + "\nError: " + meta);
             ctx.setError(new GeminiSyntaxException(status, meta));
             return;
         }
@@ -48,7 +48,6 @@ public class ProcessingReplyState implements ClientState {
             return new RedirectingState();
         } else {
             GeminiSyntaxException gse = new GeminiSyntaxException(status, "Unhandled Gemini status code: " + status);
-            // TODO: Look into how exception.toString() works to decide the most optimal way to print gse.
             System.err.println(gse.getStatusCode() + " " + gse.getMessage());
             ctx.setError(gse);
             return new ErrorState();
