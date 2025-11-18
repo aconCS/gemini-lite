@@ -44,7 +44,8 @@ public class Request implements Serializable {
                 validateURI(uri);
 
                 // Ensure URI is smaller than 1024 bytes
-                if (buffer.size() > 1024) {
+                int uriSize = buffer.size() - 1; // Exclude \r that was written in buffer
+                if (uriSize > 1024) {
                     throw new GeminiSyntaxException(59, "Request exceeds 1024 bytes");
                 }
 
