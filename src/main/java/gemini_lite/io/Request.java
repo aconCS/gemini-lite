@@ -37,12 +37,16 @@ public class Request implements Serializable {
                     throw new GeminiSyntaxException(59, "Invalid line terminator: Expected CRLF");
                 }
 
-                // Prevents writing CRLF to buffer
                 byte[] data = buffer.toByteArray();
                 String uriString = new String(data, 0, data.length - 1, StandardCharsets.UTF_8);
 
                 URI uri = URI.create(uriString);
                 validateURI(uri);
+
+                // Ensure URI is smaller than 1024 bytes
+                if (buffer.size() > 1024) {
+                    throw new GeminiSyntaxException(59, "Request exceeds 1024 bytes");
+                }
 
                 // Normalize empty path
                 if (uri.getPath() == null || uri.getPath().isEmpty()) {
@@ -57,11 +61,6 @@ public class Request implements Serializable {
 
             buffer.write(curr);
             prev = curr;
-
-            // Ensure URI is smalled than 1024 bytes
-            if (buffer.size() > 1024) {
-                throw new GeminiSyntaxException(59, "Request exceeds 1024 bytes");
-            }
         }
         throw new GeminiSyntaxException(59, "Missing CRLF sequence");
     }
