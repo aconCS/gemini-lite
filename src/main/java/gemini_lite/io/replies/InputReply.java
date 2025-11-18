@@ -16,9 +16,4 @@ public class InputReply extends Reply {
         writeHeader(out);
     }
 
-    @Override
-    public String toString() {
-        return "";
-    }
-
 }

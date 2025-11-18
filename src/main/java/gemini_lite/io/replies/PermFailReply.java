@@ -17,10 +17,4 @@ public class PermFailReply extends Reply {
         writeHeader(out);
     }
 
-    @Override
-    public String toString() {
-        return "";
-    }
-
-
 }

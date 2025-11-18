@@ -21,18 +21,13 @@ public class RedirectReply extends Reply {
         try {
             this.referenceURI = new URI(uriString);
         } catch (URISyntaxException e){
-            throw new GeminiSyntaxException(59, "Failed to parse URL");
+            throw new GeminiSyntaxException(59, "Failed to parse URL " + e.getMessage());
         }
     }
 
     @Override
     public void format(OutputStream out) throws IOException {
         writeHeader(out);
-    }
-
-    @Override
-    public String toString() {
-        return "";
     }
 
 }

@@ -15,9 +15,4 @@ public class TempFailReply extends Reply {
     public void format(OutputStream out) throws IOException {
         writeHeader(out);
     }
-
-    @Override
-    public String toString() {
-        return "";
-    }
 }

@@ -25,7 +25,7 @@ public class SuccessReply extends Reply {
 
     @Override
     public String toString() {
-        return new String(body, StandardCharsets.UTF_8);
+        return status + " " + meta + " " + new String(body, StandardCharsets.UTF_8);
     }
 
     public byte[] getBody(){

@@ -4,7 +4,6 @@ import gemini_lite.io.exceptions.GeminiSyntaxException;
 import gemini_lite.io.replies.*;
 
 import java.io.*;
-import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 
 public abstract class Reply {
@@ -27,40 +26,56 @@ public abstract class Reply {
      */
     public static Reply parse(InputStream in) throws IOException {
         ByteArrayOutputStream headerBytes = new ByteArrayOutputStream();
-        int prevByte = -1;
-        int currByte;
 
-        while ((currByte = in.read()) != -1) {
-            if (prevByte == '\r' && currByte == '\n') {
-                // Prevents writing CRLF to headerBytes
+        int prev = -1;
+        int curr;
+
+        while ((curr = in.read()) != -1) {
+            if (prev  == '\r' && curr == '\n') {
                 break;
             }
-            headerBytes.write(currByte);
-            prevByte = currByte;
+
+            if (prev != -1) {
+                headerBytes.write(prev);
+            }
+
+            prev = curr;
         }
 
+        // Check if currByte pointer has reached EOF
+        if (curr == -1){
+            throw new GeminiSyntaxException(59, "Missing CRLF sequence in reply");
+        }
+
+        if (headerBytes.size() == 0) {
+            throw new GeminiSyntaxException(59, "Empty header");
+        }
+
+        // Validate Header
         String header = headerBytes.toString(StandardCharsets.UTF_8);
-        if (header == null ||  header.length() < 2){
-            throw new GeminiSyntaxException(59, "Header is too short");
-        }
 
-        if (header.charAt(0) == '\uFEFF') {
+        if (header.startsWith("\uFEFF")) {
             throw new GeminiSyntaxException(59, "Header MUST NOT start with Byte Order Mark");
         }
 
-        String[] parts = header.split(" ",2);
+        if (header.length() < 2){
+            throw new GeminiSyntaxException(59, "Header is too short");
+        }
+
+        String[] parts = header.split("\\s+",2);
+
         if (parts.length < 2) {
             throw new GeminiSyntaxException(59, "Missing metadata in header");
         }
+
+        String statusString = parts[0];
         String metadata = parts[1];
 
-        int status;
-        try {
-            status = Integer.parseInt(header.substring(0,2));
-        } catch (NumberFormatException e) {
-            throw new GeminiSyntaxException(59, "Invalid status code format. Expected format (1-6 DIGIT), e.g. '20'");
+        if (statusString.length() != 2) {
+            throw new GeminiSyntaxException(59, "Invalid status code format. Expected format (1-5 DIGIT), e.g. '20'");
         }
 
+        int status = Integer.parseInt(statusString);
         int category = status / 10;
 
         byte[] bodyArray = new byte[0];
@@ -100,5 +115,7 @@ public abstract class Reply {
     public abstract void format(OutputStream out) throws IOException;
 
 
-    public abstract String toString();
+    public String toString(){
+        return status + " " + meta + "\r\n";
+    }
 }

@@ -34,7 +34,6 @@ public class RequestTests {
         GeminiSyntaxException longURIException = assertThrows(GeminiSyntaxException.class, () -> {
             Request.parse(stream);
         });
-        // Question for Dr. Tony because these unit tests are dependent on the Exception Implementation
         assertEquals("Request exceeds 1024 bytes",  longURIException.getMessage());
         assertEquals(59, longURIException.getStatusCode());
     }
@@ -47,7 +46,6 @@ public class RequestTests {
         GeminiSyntaxException longURIException = assertThrows(GeminiSyntaxException.class, () -> {
             Request.parse(stream);
         });
-        // Question for Dr. Tony because these unit tests are dependent on the Exception Implementation
         assertEquals("URI must not contain userinfo",  longURIException.getMessage());
         assertEquals(59, longURIException.getStatusCode());
     }
@@ -61,7 +59,6 @@ public class RequestTests {
         GeminiSyntaxException longURIException = assertThrows(GeminiSyntaxException.class, () -> {
             Request.parse(stream);
         });
-        // Question for Dr. Tony because these unit tests are dependent on the Exception Implementation
         assertEquals("URI must not contain fragment",  longURIException.getMessage());
         assertEquals(59, longURIException.getStatusCode());
     }
