@@ -44,7 +44,7 @@ public abstract class Reply {
 
         // Check if currByte pointer has reached EOF
         if (curr == -1){
-            throw new GeminiSyntaxException(59, "Missing CRLF sequence in reply");
+            throw new GeminiSyntaxException(59, "Missing CRLF sequence in reply: " + headerBytes.toString(StandardCharsets.UTF_8));
         }
 
         if (headerBytes.size() == 0) {
