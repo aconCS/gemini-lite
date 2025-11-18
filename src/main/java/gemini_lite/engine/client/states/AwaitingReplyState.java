@@ -14,10 +14,10 @@ public class AwaitingReplyState implements ClientState{
             Reply reply = Reply.parse(ctx.getInputStream());
             ctx.setReply(reply);
         } catch (GeminiSyntaxException e) {
-            System.err.println("Status: " + e.getStatusCode() + "\nSyntax Error: " + e.getMessage());
+            System.err.println("Syntax Error while parsing reply: " + e.getMessage());
             ctx.setError(e);
         } catch (IOException e) {
-            System.err.println("Status: 50" + "\nI/O Error: " + e.getMessage());
+            System.err.println("I/O Error while receiving reply: " + e.getMessage());
             ctx.setError(e);
         }
     }

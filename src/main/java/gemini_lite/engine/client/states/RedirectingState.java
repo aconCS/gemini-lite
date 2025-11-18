@@ -10,7 +10,7 @@ import java.util.Set;
 
 public class RedirectingState implements ClientState {
     private static final int MAX_REDIRECTS = 5;
-    private HashSet<String> visitedPaths;
+    private final HashSet<String> visitedPaths = new HashSet<>();
 
     @Override
     public void handle(ClientContext ctx) {

@@ -14,8 +14,7 @@ public class AwaitingInputState implements ClientState {
         Reply reply = ctx.getReply();
         String input = ctx.getUserInput();
 
-        // TODO: Decide if input.isEmpty() is necessary
-        if (input == null || input.isEmpty()) {
+        if (input == null) {
             Console console = System.console();
 
             if (console == null) {

@@ -44,35 +44,35 @@ public abstract class Reply {
 
         // Check if currByte pointer has reached EOF
         if (curr == -1){
-            throw new GeminiSyntaxException(59, "Missing CRLF sequence in reply: " + headerBytes.toString(StandardCharsets.UTF_8));
+            throw new GeminiSyntaxException("Missing CRLF sequence in reply: " + headerBytes.toString(StandardCharsets.UTF_8));
         }
 
         if (headerBytes.size() == 0) {
-            throw new GeminiSyntaxException(59, "Empty header");
+            throw new GeminiSyntaxException("Empty header");
         }
 
         // Validate Header
         String header = headerBytes.toString(StandardCharsets.UTF_8);
 
         if (header.startsWith("\uFEFF")) {
-            throw new GeminiSyntaxException(59, "Header MUST NOT start with Byte Order Mark");
+            throw new GeminiSyntaxException("Header MUST NOT start with Byte Order Mark");
         }
 
         if (header.length() < 2){
-            throw new GeminiSyntaxException(59, "Header is too short");
+            throw new GeminiSyntaxException("Header is too short");
         }
 
         String[] parts = header.split("\\s+",2);
 
         if (parts.length < 2) {
-            throw new GeminiSyntaxException(59, "Missing metadata in header");
+            throw new GeminiSyntaxException("Missing metadata in header");
         }
 
         String statusString = parts[0];
         String metadata = parts[1];
 
         if (statusString.length() != 2) {
-            throw new GeminiSyntaxException(59, "Invalid status code format. Expected format (1-5 DIGIT), e.g. '20'");
+            throw new GeminiSyntaxException("Invalid status code format. Expected format (1-5 DIGIT), e.g. '20'");
         }
 
         int status = Integer.parseInt(statusString);
@@ -96,7 +96,7 @@ public abstract class Reply {
             case 3 -> new RedirectReply(status, metadata);
             case 4 -> new TempFailReply(status, metadata);
             case 5 -> new PermFailReply(status, metadata);
-            default -> throw new GeminiSyntaxException(50, "Unknown status code: " + status);
+            default -> throw new GeminiSyntaxException("Unknown status code: " + status);
         };
     }
 
