@@ -36,7 +36,6 @@
     "justification": ""
   },
   {
-    /* check if client has %0A instaed of SP when required */
     "type": "Server",
     "name": "",
     "documents": "",
