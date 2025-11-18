@@ -32,7 +32,11 @@ public class Request implements Serializable {
         int curr;
 
         while ((curr = in.read()) != -1) {
-            if (prev == '\r' && curr == '\n') {
+            if (curr == '\n') {
+                if (prev != '\r'){
+                    throw new GeminiSyntaxException(59, "Invalid line terminator: Expected CRLF");
+                }
+
                 // Prevents writing CRLF to buffer
                 byte[] data = buffer.toByteArray();
                 String uriString = new String(data, 0, data.length - 1, StandardCharsets.UTF_8);
