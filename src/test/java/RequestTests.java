@@ -35,7 +35,7 @@ public class RequestTests {
             Request.parse(stream);
         });
         assertEquals("Request exceeds 1024 bytes",  longURIException.getMessage());
-        assertEquals(51, longURIException.getStatusCode());
+        assertEquals(59, longURIException.getStatusCode());
     }
     @Test
     // URI with userinfo portion

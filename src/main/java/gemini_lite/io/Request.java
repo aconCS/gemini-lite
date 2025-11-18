@@ -56,7 +56,7 @@ public class Request implements Serializable {
 
             // Ensure URI is smalled than 1024 bytes
             if (buffer.size() > 1024) {
-                throw new GeminiSyntaxException(51, "Request exceeds 1024 bytes");
+                throw new GeminiSyntaxException(59, "Request exceeds 1024 bytes");
             }
         }
         throw new GeminiSyntaxException(59, "Missing CRLF sequence");
