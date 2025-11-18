@@ -39,11 +39,6 @@ public abstract class Reply {
             prevByte = currByte;
         }
 
-        // Check if currByte pointer has reached EOF
-        if (currByte == -1){
-            throw new GeminiSyntaxException(59, "Missing CRLF sequence");
-        }
-
         String header = headerBytes.toString(StandardCharsets.UTF_8);
         if (header == null ||  header.length() < 2){
             throw new GeminiSyntaxException(59, "Header is too short");
