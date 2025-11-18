@@ -47,6 +47,6 @@ public class AwaitingInputState implements ClientState {
     @Override
     public ClientState next(ClientContext ctx) {
         if (ctx.hasError()) return new ErrorState();
-        return new ConnectingState();
+        return new SendingRequestState();
     }
 }
