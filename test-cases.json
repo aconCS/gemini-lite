@@ -95,6 +95,27 @@
     "body": "",
     "justification": "The server MUST send a reply with Status code 51 in the case where the specified file does not exist as referenced in https://geminiprotocol.net/docs/protocol-specification.gmi at the 'Permanent Failure' subsection in the 'Status Code' section."
   },
-  {},
-  {}
+  {
+    "type": "proxy",
+    "name": "Client gets redirected to an unreachable host",
+    "server_transactions": [
+      {
+        "url" : "gemini-lite://localhost/redirect",
+        "reply" : "30 gemini-lite://invalid.hostname.leastfixedpoint.com\r\n"
+      }
+    ],
+    "request": "gemini-lite://invalid.hostname.leastfixedpoint.com/\r\n",
+    "reply_regex": "^43( .*)?$",
+    "body": "",
+    "justification": "The client will be redirected to a URI with an unknown host therefore not completing a transaction and should trigger reply code 43 as per the 'Error Reporting' subsection in the 'Intermediaries(Proxy)' section in the gemini protocol specification: https://geminiprotocol.net/docs/protocol-specification.gmi. We know 'gemini-lite://invalid.hostname.leastfixedpoint.com/' is an unknown server because it is explicitly mentioned on the fourth statement in the 'Generalities' section in 'Test Case DSL' page: https://bcs2110-2025.um.leastfixedpoint.nl/tcdsl.html#transaction-objects"
+  },
+  {
+    "type": "proxy",
+    "name": "Client requests resource for domain with unknown host",
+    "server_transactions": [],
+    "request": "gemini-lite://invalid.hostname.leastfixedpoint.com/\r\n",
+    "reply_regex": "^43( .*)?$",
+    "body": "",
+    "justification": "Requesting a resource at host that cannot be reached, therefore not completing a transaction should trigger reply code 43 as per the 'Error Reporting' subsection in the 'Intermediaries(Proxy)' section in the gemini protocol specification: https://geminiprotocol.net/docs/protocol-specification.gmi. We know 'gemini-lite://invalid.hostname.leastfixedpoint.com/' is an unknown server because it is explicitly mentioned on the fourth statement in the 'Generalities' section in 'Test Case DSL' page: https://bcs2110-2025.um.leastfixedpoint.nl/tcdsl.html#transaction-objects"
+  }
 ]
