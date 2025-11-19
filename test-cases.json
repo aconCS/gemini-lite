@@ -38,7 +38,7 @@
   {
     "type": "Server",
     "name": "Incoming request with empty path",
-    "documents": {"cat.txt" : "meow", "dog.txt" :  "woof"},
+    "documents": {},
     "request": "gemini-lite://localhost",
     "reply_regex": "20 text/gemini.*$",
     "body": "*",
