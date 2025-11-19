@@ -8,6 +8,8 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Arrays;
 
+
+// TODO: Change the whole logic of this because the CLI passed in arg is in the form of {input: String} while here I expect a normal CLI.
 public class AwaitingInputState implements ClientState {
     @Override
     public void handle(ClientContext ctx) {

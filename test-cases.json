@@ -37,12 +37,12 @@
   },
   {
     "type": "Server",
-    "name": "",
-    "documents": "",
-    "request": "",
-    "reply_regex": "",
-    "body": "",
-    "justification": ""
+    "name": "Incoming request with empty path",
+    "documents": {"cat.txt" : "meow", "dog.txt" :  "woof"},
+    "request": "gemini-lite://localhost",
+    "reply_regex": "20 text/gemini.*$",
+    "body": "*",
+    "justification": "As referenced in https://geminiprotocol.net/docs/protocol-specification.gmi on the third rule listed in the Overview: 'a empty path component and a path component of \"/\" are equivalent and servers MUST support both without sending a redirection"
   },
   {
     "type": "Server",
@@ -56,8 +56,8 @@
   {
     "type": "Server",
     "name": "",
-    "documents": "",
-    "request": "",
+    "documents": "{}",
+    "request": "gemini-lite://localhost",
     "reply_regex": "",
     "body": "",
     "justification": ""

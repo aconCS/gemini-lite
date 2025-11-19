@@ -18,7 +18,7 @@ public class ProcessingReplyState implements ClientState {
         int status = reply.getStatus();
 
         if (status < 10 || status > 59){
-            ctx.setError(new GeminiSyntaxException(50, "Unhandled Gemini status code: " + status));
+            ctx.setError(new GeminiSyntaxException("Unhandled Gemini status code: " + status));
             return;
         }
 
