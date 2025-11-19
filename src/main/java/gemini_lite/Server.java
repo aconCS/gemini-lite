@@ -28,7 +28,6 @@ public class Server {
         int port = args.length > 1 ? Integer.parseInt(args[1]) : GEMINI_LITE_PORT;
 
         File rootDir = new File(directory);
-        System.err.println(rootDir.getAbsolutePath());
         validateDirectory(rootDir);
 
         try {

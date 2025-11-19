@@ -33,9 +33,6 @@ public class FileSystemRequestHandler implements RequestHandler {
 
         Path path = root.resolve(rawPath).normalize();
 
-        System.err.println(root);
-        System.err.println(path);
-
         // Check if root has been escaped
         if (!path.startsWith(root)){
             return new PermFailReply(59, "Request attempted to escape root directory.");

@@ -1,75 +1,99 @@
 [
   {
-    "type": "Client",
-    "name": "",
-    "url": "",
-    "transactions": "",
+    "type": "client",
+    "name": "Reply includes unrecognized mime parameter",
+    "url": "gemini-lite://localhost/cat.txt",
+    "transactions": [
+      {
+        "reply" : "20 text/plain; animal=cat;\r\nmeow",
+        "url" : "gemini-lite://localhost/cat.txt"
+      }
+    ],
     "exitcode": 0,
-    "stdout": "",
-    "justification": ""
+    "stdout": "meow",
+    "justification": "The Client must deal with unknown mime parameters by simply ignoring them as per the first paragraph in the Success subsection of the Status section in the gemini protocol specification: https://geminiprotocol.net/docs/protocol-specification.gmi "
   },
   {
-    "type": "Client",
-    "name": "",
-    "url": "",
-    "transactions": "",
+    "type": "client",
+    "name": "Client requests a resource using a query and gets a reply with an absolute redirect",
+    "url": "\"gemini-lite://localhost/cat.txt?meow\"",
+    "transactions": [
+      {
+        "reply": "30 gemini-lite://localhost/dog.txt",
+        "url" : "gemini-lite://localhost/cat.txt?meow"
+      },
+      {
+        "reply": "20 text/plain\r\nwoof",
+        "url" : "gemini-lite://localhost/dog.txt"
+      }
+    ],
     "exitcode": 0,
-    "stdout": "",
-    "justification": ""
+    "stdout": "woof",
+    "justification": "If a server sends a redirection in response to a request with a query string, the client MUST NOT apply the query string to the new location as per the first paragraph in the Redirection subsection of the Status section in the gemini protocol specification: https://geminiprotocol.net/docs/protocol-specification.gmi"
   },
   {
-    "type": "Client",
-    "name": "",
-    "url": "",
-    "transactions": "",
-    "exitcode": 0,
+    "type": "client",
+    "name": "Client receives reply with a 3 digit status code",
+    "url": "gemini-lite://localhost/cat.txt",
+    "transactions": [
+      {
+        "reply" : "404 text/plain\r\nwhat?",
+        "url" : "gemini-lite://localhost/cat.txt"
+      }
+    ],
+    "exitcode": 1,
     "stdout": "",
-    "justification": ""
+    "justification": "Header status codes MUST be two digits as per the first paragraph of the Response section in the gemini protocol specification: https://geminiprotocol.net/docs/protocol-specification.gmi"
   },
   {
-    "type": "Client",
-    "name": "",
-    "url": "",
-    "transactions": "",
-    "exitcode": 0,
+    "type": "client",
+    "name": "Client receives reply with a high unknown status code",
+    "url": "gemini-lite://localhost/cat.txt",
+    "transactions": [
+      {
+        "reply" : "99 text/plain\r\nwhat?",
+        "url" : "gemini-lite://localhost/cat.txt"
+      }
+    ],
+    "exitcode": 1,
     "stdout": "",
-    "justification": ""
+    "justification": "Header status code MUST be in the format of [1-5 DIGIT] (e.g. 10), as per the last paragraph of the Responses section and the first paragraph of the Status code section in the gemini protocol specification: https://geminiprotocol.net/docs/protocol-specification.gmi. Slight modification for the gemini lite implementation is the removal of the authorization status codes so the statuses range from 10-59 as per the third rule in the 'What is Gemini Lite?' section in the Course Project manual in: https://bcs2110-2025.um.leastfixedpoint.nl/project.html"
   },
   {
     "type": "server",
-    "name": "Incoming request with empty path",
+    "name": "Incoming request with userinfo portion in URI",
     "documents": {},
-    "request": "gemini-lite://localhost",
-    "reply_regex": "20 text/gemini.*$",
-    "body": "*",
-    "justification": "As referenced in https://geminiprotocol.net/docs/protocol-specification.gmi on the third rule listed in the Overview: 'a empty path component and a path component of \"/\" are equivalent and servers MUST support both without sending a redirection"
+    "request": "gemini-lite://cat:meow@localhost/",
+    "reply_regex": "^59( .*)?$",
+    "body": "",
+    "justification": "The server MUST reject request's with userinfo portions included in the URI as mentioned in the second paragraph of the Request section in the gemini specification documentation: https://geminiprotocol.net/docs/protocol-specification.gmi."
   },
   {
     "type": "server",
-    "name": "",
-    "documents": "",
-    "request": "",
-    "reply_regex": "",
+    "name": "Incoming request from malicious client that is trying to escape root directory",
+    "documents": {},
+    "request": "gemini-lite://localhost/../../../../../../../../../../../../../../etc/passwd",
+    "reply_regex": "^5[0-9]( .*)?$",
     "body": "",
-    "justification": ""
+    "justification": "The server MUST stop clients from escaping the root directory as referenced from the 'Project Manual' at 'Requirement 3': 'Ensure your program cannot allow clients to request files from outside the specified document root directory. For example, retrieving gemini-lite://HOSTNAME/../../../../../../etc/passwd should not retrieve the contents of /etc/passwd'.}"
   },
   {
-    "type": "Server",
-    "name": "",
-    "documents": "{}",
-    "request": "gemini-lite://localhost",
-    "reply_regex": "",
+    "type": "server",
+    "name": "Incoming request with fragment portion in URI",
+    "documents": {},
+    "request": "gemini-lite://localhost/#cat",
+    "reply_regex": "^59( .*)?$",
     "body": "",
-    "justification": ""
+    "justification": "The server MUST reject requests with a userinfo portion in URI as referenced in https://geminiprotocol.net/docs/protocol-specification.gmi at section 'Requests' second paragraph."
   },
   {
-    "type": "Server",
-    "name": "",
-    "documents": "",
-    "request": "",
-    "reply_regex": "",
+    "type": "server",
+    "name": "Incoming request looking for non-existent file",
+    "documents": {},
+    "request": "gemini-lite://localhost/cat.txt",
+    "reply_regex": "^51( .*)?$",
     "body": "",
-    "justification": ""
+    "justification": "The server MUST send a reply with Status code 51 in the case where the specified file does not exist as referenced in https://geminiprotocol.net/docs/protocol-specification.gmi at the 'Permanent Failure' subsection in the 'Status Code' section."
   },
   {},
   {}

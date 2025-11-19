@@ -18,8 +18,10 @@ public class Client {
 
         try {
             URI uri = new URI(urlString);
+
             ClientContext ctx = new ClientContext(uri);
             ctx.setUserInput(inputString);
+
             new ClientEngine(ctx).run();
         } catch (URISyntaxException e ){
             System.err.println("Invalid URL " + e.getMessage());
