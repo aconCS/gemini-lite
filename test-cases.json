@@ -36,7 +36,7 @@
     "justification": ""
   },
   {
-    "type": "Server",
+    "type": "server",
     "name": "Incoming request with empty path",
     "documents": {},
     "request": "gemini-lite://localhost",
@@ -45,7 +45,7 @@
     "justification": "As referenced in https://geminiprotocol.net/docs/protocol-specification.gmi on the third rule listed in the Overview: 'a empty path component and a path component of \"/\" are equivalent and servers MUST support both without sending a redirection"
   },
   {
-    "type": "Server",
+    "type": "server",
     "name": "",
     "documents": "",
     "request": "",
