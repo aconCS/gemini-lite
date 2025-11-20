@@ -11,6 +11,7 @@ import java.util.Scanner;
 
 
 public class AwaitingInputState implements ClientState {
+
     @Override
     public void handle(ClientContext ctx) {
         Reply reply = ctx.getReply();

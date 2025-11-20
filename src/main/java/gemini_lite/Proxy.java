@@ -37,6 +37,7 @@ public class Proxy {
                 // TODO: this will currently not work with inputs (i think) so i will fix it.
                 // Current assumption is that the only time proxy will need to talk to client is on final reply or required input
                 // Could probably be fixed with a slightly modified ClientEngine called ProxyEngine or smth.
+
                 ClientContext ctx = new ClientContext(req.getUri());
                 new ClientEngine(ctx).run();
 
