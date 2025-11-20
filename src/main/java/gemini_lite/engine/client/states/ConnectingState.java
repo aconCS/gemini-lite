@@ -24,6 +24,14 @@ public class ConnectingState implements ClientState{
         }
 
         try {
+            wait((long)ctx.getBackoff());
+            ctx.incrementBackoff();
+        } catch (InterruptedException e) {
+            System.err.println("Error while waiting for Client's backoff interval");
+            System.exit(1);
+        }
+
+        try {
             Socket socket = new Socket(host, port);
             socket.setSoTimeout(5000);
             ctx.setSocket(socket);

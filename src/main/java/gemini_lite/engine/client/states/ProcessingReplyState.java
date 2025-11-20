@@ -28,7 +28,7 @@ public class ProcessingReplyState implements ClientState {
         */
         // TODO: BETTER ERROR HANDLING TO CATEGORIZE THE SYNTAX EXCEPTIONS INTO VALID AND INVALID ONES
         String meta = reply.getMeta();
-        if (status >= 40) {
+        if (status >= 40 && status != 44) {
             System.err.println("Status: " + status + "\nError: " + meta);
             ctx.setError(new GeminiSyntaxException(status, meta));
         }
@@ -46,6 +46,8 @@ public class ProcessingReplyState implements ClientState {
             return new DisplayingContentState();
         } else if (status >= 30 && status <= 39) {
             return new RedirectingState();
+        } else if (status == 44){
+            return new ConnectingState();
         } else {
             GeminiSyntaxException gse = new GeminiSyntaxException(status, "Unhandled Gemini status code: " + status);
             System.err.println(gse.getStatusCode() + " " + gse.getMessage());

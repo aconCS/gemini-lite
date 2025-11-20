@@ -42,6 +42,7 @@ public class ClientContext {
     public void setReply(Reply reply) { this.reply = reply; }
     public void setError(Exception e) { this.error = e; }
     public void incrementRedirect() { this.redirectCount++; }
+    public void incrementBackoff() { this.backoff *= 2; }
 
     public URI getURI() { return uri; }
     public String getUserInput() { return userInput; }
@@ -52,4 +53,5 @@ public class ClientContext {
     public boolean hasError() { return error != null; }
     public int getRedirectCount() { return redirectCount; }
     public Exception getError() { return error; }
+    public double getBackoff() { return backoff; }
 }
