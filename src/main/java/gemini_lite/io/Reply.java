@@ -64,10 +64,6 @@ public abstract class Reply {
 
         String[] parts = header.split("\\s+",2);
 
-        if (parts.length < 2) {
-            throw new GeminiSyntaxException(51, "Missing metadata in header");
-        }
-
         String statusString = parts[0];
         String metadata = parts[1];
 
@@ -80,17 +76,16 @@ public abstract class Reply {
 
         byte[] bodyArray = new byte[0];
 
-        if (category == 1) {
-            if (metadata == null || metadata.isEmpty()) {
+        if (metadata == null || metadata.isEmpty()) {
+            if (category == 1) {
                 throw new GeminiSyntaxException("Missing prompt in input reply");
+            }
+            if (category == 2) {
+                throw new GeminiSyntaxException("Missing mimetype in success reply");
             }
         }
 
         if (category == 2){
-            if (metadata == null || metadata.isEmpty()) {
-                throw new GeminiSyntaxException("Missing mimetype in success reply");
-            }
-
             ByteArrayOutputStream bodyBytes = new ByteArrayOutputStream();
             byte[] buf = new byte[1024];
             int n;
