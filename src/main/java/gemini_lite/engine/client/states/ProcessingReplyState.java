@@ -4,8 +4,6 @@ import gemini_lite.engine.client.ClientContext;
 import gemini_lite.io.Reply;
 import gemini_lite.io.exceptions.GeminiSyntaxException;
 
-import java.rmi.ServerError;
-
 public class ProcessingReplyState implements ClientState {
 
     @Override
@@ -31,13 +29,8 @@ public class ProcessingReplyState implements ClientState {
         // TODO: BETTER ERROR HANDLING TO CATEGORIZE THE SYNTAX EXCEPTIONS INTO VALID AND INVALID ONES
         String meta = reply.getMeta();
         if (status >= 40 && status != 44) {
-            if (ctx.hasError()) {
-                System.err.println("Status: " + status + "\nError: " + meta);
-                ctx.setError(new GeminiSyntaxException("meta"));
-            } else {
-                System.err.println("Status: " + status + "\nError: " + meta);
-                ctx.setError(new GeminiSyntaxException(status, meta));
-            }
+            System.err.println("Status: " + status + "\nError: " + meta);
+            ctx.setError(new GeminiSyntaxException(status, meta));
         }
     }
 
