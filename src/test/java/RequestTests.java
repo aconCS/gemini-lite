@@ -1,4 +1,5 @@
 import gemini_lite.io.Request;
+import gemini_lite.io.exceptions.ValidGeminiException;
 import org.junit.jupiter.api.Test;
 
 import java.io.*;
@@ -30,7 +31,7 @@ public class RequestTests {
 
         InputStream stream = new ByteArrayInputStream(sb.toString().getBytes());
 
-        GeminiSyntaxException longURIException = assertThrows(GeminiSyntaxException.class, () -> {
+        ValidGeminiException longURIException = assertThrows(ValidGeminiException.class, () -> {
             Request.parse(stream);
         });
         assertEquals("Request exceeds 1024 bytes",  longURIException.getMessage());
@@ -42,7 +43,7 @@ public class RequestTests {
         String validURI = "gemini-lite://acon:psswd@demo.svc.leastfixedpoint.nl/\r\n";
         InputStream stream = new ByteArrayInputStream(validURI.getBytes());
 
-        GeminiSyntaxException longURIException = assertThrows(GeminiSyntaxException.class, () -> {
+        ValidGeminiException longURIException = assertThrows(ValidGeminiException.class, () -> {
             Request.parse(stream);
         });
         assertEquals("URI must not contain userinfo",  longURIException.getMessage());
@@ -55,7 +56,7 @@ public class RequestTests {
         String validURI = "gemini-lite://demo.svc.leastfixedpoint.nl#iamafragment/\r\n";
         InputStream stream = new ByteArrayInputStream(validURI.getBytes());
 
-        GeminiSyntaxException longURIException = assertThrows(GeminiSyntaxException.class, () -> {
+        ValidGeminiException longURIException = assertThrows(ValidGeminiException.class, () -> {
             Request.parse(stream);
         });
         assertEquals("URI must not contain fragment",  longURIException.getMessage());
