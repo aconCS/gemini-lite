@@ -45,7 +45,7 @@ class ClientContextTests {
     @Test
     // Input passed in from Console
     public void ConsoleInput() throws URISyntaxException {
-        ClientContext ctx = new ClientContext(new URI("gemini-lite://localhost/cat.txt"));
+        ClientContext ctx = new ClientContext(new URI("gemini-lite://localhost/"));
 
         // Simulate Client interaction
         String simulatedInput = "gemini-lite://localhost/cat.txt?cat%20says%20meow";
