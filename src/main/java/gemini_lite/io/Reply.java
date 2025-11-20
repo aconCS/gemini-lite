@@ -75,6 +75,10 @@ public abstract class Reply {
             throw new GeminiSyntaxException("Invalid status code format. Expected format (1-5 DIGIT), e.g. '20'");
         }
 
+        if (metadata == null || metadata.isEmpty()) {
+            throw new GeminiSyntaxException("Missing metadata in Reply");
+        }
+
         int status = Integer.parseInt(statusString);
         int category = status / 10;
 
