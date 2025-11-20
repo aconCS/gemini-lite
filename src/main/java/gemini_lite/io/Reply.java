@@ -85,6 +85,14 @@ public abstract class Reply {
             }
         }
 
+        if (metadata.contains("A\\302\\201")) {
+            if (category > 3) {
+                throw new InvalidGeminiException("C1 control set not permitted in error message");
+            } else if (category == 1) {
+                throw new InvalidGeminiException("C1 control set not permitted in prompt");
+            }
+        }
+
         if (category == 2){
             ByteArrayOutputStream bodyBytes = new ByteArrayOutputStream();
             byte[] buf = new byte[1024];
