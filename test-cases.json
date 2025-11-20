@@ -16,7 +16,7 @@
   {
     "type": "client",
     "name": "Client requests a resource using a query and gets a reply with an absolute redirect",
-    "url": "\"gemini-lite://localhost/cat.txt?meow\"",
+    "url": "gemini-lite://localhost/cat.txt?meow",
     "transactions": [
       {
         "reply": "30 gemini-lite://localhost/dog.txt",
