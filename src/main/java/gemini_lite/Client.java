@@ -20,7 +20,7 @@ public class Client {
             URI uri = new URI(urlString);
 
             ClientContext ctx = new ClientContext(uri);
-
+            ctx.setProxy(false);
             ctx.setUserInput(inputString);
 
             new ClientEngine(ctx).run();

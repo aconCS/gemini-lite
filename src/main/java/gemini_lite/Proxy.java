@@ -1,11 +1,24 @@
 package gemini_lite;
 
+import gemini_lite.engine.client.ClientContext;
+import gemini_lite.engine.client.ClientEngine;
+import gemini_lite.io.Reply;
+import gemini_lite.io.Request;
+import gemini_lite.io.exceptions.InvalidGeminiException;
+import gemini_lite.io.exceptions.ValidGeminiException;
+import gemini_lite.io.replies.TempFailReply;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.ServerSocket;
+import java.net.Socket;
+
 public class Proxy {
 
     private static final int DEFAULT_PORT = 9999;
     private static final int MAX_REDIRECTS = 5;
 
-    /*
     public static void main(String[] args) {
         int port = args.length > 0 ? Integer.parseInt(args[0]) : DEFAULT_PORT;
 
@@ -39,6 +52,7 @@ public class Proxy {
                 // Could probably be fixed with a slightly modified ClientEngine called ProxyEngine or smth.
 
                 ClientContext ctx = new ClientContext(req.getUri());
+                ctx.setProxy(true);
                 new ClientEngine(ctx).run();
 
                 // Receive Reply from server
@@ -46,7 +60,7 @@ public class Proxy {
 
                 // Send reply to client acting as server
                 reply.format(out);
-            } catch (GeminiSyntaxException e) {
+            } catch (ValidGeminiException e) {
                 // TODO: appropriate proxy error handling
                 System.err.println("Protocol error from " + socket.getInetAddress() + "-> " + e.getMessage());
                 new TempFailReply(e.getStatusCode(), e.getMessage()).format(out);
@@ -59,5 +73,5 @@ public class Proxy {
             // TODO: appropriate proxy error handling
             System.err.println("Error: Could not connect to client." + e.getMessage());
         }
-    } */
+    }
 }

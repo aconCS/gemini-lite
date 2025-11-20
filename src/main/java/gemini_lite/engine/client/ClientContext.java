@@ -15,6 +15,7 @@ public class ClientContext {
     long backoff = 50; // In Milliseconds
     Exception error;
     int redirectCount;
+    boolean isProxy;
     String userInput; // CLI arg[1] optional input
     InputStream inStream;
     OutputStream outStream;
@@ -43,6 +44,7 @@ public class ClientContext {
     public void setError(Exception e) { this.error = e; }
     public void incrementRedirect() { this.redirectCount++; }
     public void incrementBackoff() { this.backoff *= 2; }
+    public void setProxy(boolean isProxy) { this.isProxy = isProxy; }
 
     public URI getURI() { return uri; }
     public String getUserInput() { return userInput; }
@@ -54,4 +56,5 @@ public class ClientContext {
     public int getRedirectCount() { return redirectCount; }
     public Exception getError() { return error; }
     public long getBackoff() { return backoff; }
+    public boolean isProxy() { return isProxy; }
 }

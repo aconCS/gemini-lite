@@ -15,7 +15,6 @@ public class ConnectingState implements ClientState{
     @Override
     public void handle(ClientContext ctx) {
         URI uri = ctx.getURI();
-        System.err.println("I AM ALIVE" + uri);
         String host = uri.getHost();
         int port = uri.getPort() == -1 ? GEMINI_LITE_PORT : uri.getPort();
 

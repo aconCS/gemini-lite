@@ -2,6 +2,7 @@ package gemini_lite.engine.client.states;
 
 import gemini_lite.engine.client.ClientContext;
 import gemini_lite.io.Reply;
+import gemini_lite.io.replies.InputReply;
 
 import java.io.Console;
 import java.net.URI;
@@ -17,10 +18,13 @@ public class AwaitingInputState implements ClientState {
         Reply reply = ctx.getReply();
         String input = ctx.getUserInput();
 
+        if (ctx.isProxy()) {
+            return;
+        }
+
         if (input != null) {
             try {
                 String uriString = ctx.getURI().toString() + "?" + input;
-                System.err.println("I HAVE BEEN READ: " + uriString);
                 ctx.setUri(new URI(uriString));
                 return;
             } catch (URISyntaxException e){
