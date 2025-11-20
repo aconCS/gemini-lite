@@ -17,7 +17,6 @@ import java.net.Socket;
 public class Proxy {
 
     private static final int DEFAULT_PORT = 9999;
-    private static final int MAX_REDIRECTS = 5;
 
     public static void main(String[] args) {
         int port = args.length > 0 ? Integer.parseInt(args[0]) : DEFAULT_PORT;
@@ -50,6 +49,7 @@ public class Proxy {
                 ClientContext ctx = new ClientContext(req.getUri());
                 ctx.setDownstreamSocket(socket);
                 ctx.setProxy(true);
+
                 new ClientEngine(ctx).run();
 
             } catch (ValidGeminiException e) {
@@ -58,8 +58,8 @@ public class Proxy {
                 new TempFailReply(e.getStatusCode(), e.getMessage()).format(out);
             } catch (IOException e) {
                 // TODO: appropriate proxy error handling
-                System.err.println("I/O error from " + socket.getInetAddress() + "-> " + e.getMessage());
-                new TempFailReply(40, "Temporary server error").format(out);
+                System.err.println("I/O error on proxy from " + socket.getInetAddress() + "-> " + e.getMessage());
+                new TempFailReply(43, "Temporary server error on proxy").format(out);
             }
         } catch (IOException e) {
             // TODO: appropriate proxy error handling

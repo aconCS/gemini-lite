@@ -13,14 +13,35 @@ public class ConnectingState implements ClientState{
 
     @Override
     public void handle(ClientContext ctx) {
-        URI uri = ctx.getURI();
-        String host = uri.getHost();
-        int port = uri.getPort() == -1 ? GEMINI_LITE_PORT : uri.getPort();
+        String proxyEnv = System.getenv("GEMINI_LITE_PROXY");
+        String host;
+        int port;
 
-        if (host == null){
-            System.err.println("Invalid Gemini URL: " + uri + ". Host not found");
-            ctx.setError(new ValidGeminiException(59, "Host not found"));
-            return;
+        if(proxyEnv != null && !proxyEnv.isEmpty()) {
+            String[] parts = proxyEnv.split(":");
+            if (parts.length != 2) {
+                ctx.setError(new ValidGeminiException(43, "Invalid GEMINI_LITE_PROXY formatting."));
+                return;
+            }
+
+            host = parts[0];
+
+            try {
+                port = Integer.parseInt(parts[1]);
+            } catch (NumberFormatException e) {
+                ctx.setError(new ValidGeminiException(43, "Invalid proxy port number formatting"));
+                return;
+            }
+        } else {
+            URI uri = ctx.getURI();
+            host = uri.getHost();
+            port = uri.getPort() == -1 ? GEMINI_LITE_PORT : uri.getPort();
+
+            if (host == null){
+                System.err.println("Invalid Gemini URL: " + uri + ". Host not found");
+                ctx.setError(new ValidGeminiException(59, "Host not found"));
+                return;
+            }
         }
 
         try {
