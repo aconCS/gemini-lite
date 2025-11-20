@@ -30,7 +30,7 @@ public class ProcessingReplyState implements ClientState {
         String meta = reply.getMeta();
         if (status >= 40 && status != 44) {
             System.err.println("Status: " + status + "\nError: " + meta);
-            ctx.setError(new GeminiSyntaxException(status, meta));
+            ctx.setError(new GeminiSyntaxException(meta));
         }
     }
 
