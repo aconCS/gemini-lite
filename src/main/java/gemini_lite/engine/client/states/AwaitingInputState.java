@@ -22,13 +22,23 @@ public class AwaitingInputState implements ClientState {
 
         Reply reply = ctx.getReply();
         String input = ctx.getUserInput();
+
         if (input != null) {
             try {
-                String uriString = ctx.getURI().toString() + "?" + input;
-                ctx.setUri(new URI(uriString));
+                URI oldURI = ctx.getURI();
+
+                URI newURI = new URI (
+                        oldURI.getScheme(),
+                        oldURI.getAuthority(),
+                        oldURI.getPath(),
+                        input,
+                        null
+                );
+
+                ctx.setUri(newURI);
                 return;
             } catch (URISyntaxException e){
-                System.err.println("Invalid URL " + e.getMessage());
+                System.err.println("Error while parsing new URI from input " + e.getMessage());
                 System.exit(1);
             }
         }
