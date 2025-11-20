@@ -85,11 +85,9 @@ public abstract class Reply {
             }
         }
 
-        if (metadata.contains("A\\302\\201")) {
-            if (category > 3) {
-                throw new InvalidGeminiException("C1 control set not permitted in error message");
-            } else if (category == 1) {
-                throw new InvalidGeminiException("C1 control set not permitted in prompt");
+        for (char c : metadata.toCharArray()) {
+            if (c >= 0x80 && c <= 0x9F) {
+                throw new InvalidGeminiException("C1 control character not allowed in metadata");
             }
         }
 

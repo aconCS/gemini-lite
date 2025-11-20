@@ -16,13 +16,12 @@ public class AwaitingInputState implements ClientState {
 
     @Override
     public void handle(ClientContext ctx) {
-        Reply reply = ctx.getReply();
-        String input = ctx.getUserInput();
-
         if (ctx.isProxy()) {
             return;
         }
 
+        Reply reply = ctx.getReply();
+        String input = ctx.getUserInput();
         if (input != null) {
             try {
                 String uriString = ctx.getURI().toString() + "?" + input;
@@ -36,7 +35,7 @@ public class AwaitingInputState implements ClientState {
 
         Console console = System.console();
 
-        if (console == null) {
+        if (console == null ) {
             try {
                 System.err.println("No console available, using Scanner(System.in) as headless fallback");
                 Scanner scanner = new Scanner(System.in);
@@ -49,12 +48,17 @@ public class AwaitingInputState implements ClientState {
             input = (reply.getStatus() == 11)
                     ? Arrays.toString(console.readPassword(reply.getMeta()))
                     : console.readLine(reply.getMeta());
-
-
         }
 
         try {
-            ctx.setUri(new URI(input));
+            if (input != null) {
+                ctx.setUri(new URI(input));
+            } else {
+                IllegalStateException exception = new IllegalStateException("Error settings new URI, input is null");
+                System.err.println(exception.getMessage());
+                ctx.setError(exception);
+            }
+
         } catch (URISyntaxException e) {
             System.err.println("Error while parsing input URI from console: " + e.getMessage());
             ctx.setError(e);
