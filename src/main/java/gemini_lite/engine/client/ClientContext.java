@@ -39,14 +39,7 @@ public class ClientContext {
         this.upstreamIn = socket.getInputStream();
         this.upstreamOut = socket.getOutputStream();
     }
-    public void setUserInput(String userInput) {
-        if (userInput == null) {
-            this.userInput = null;
-            return;
-        }
-
-        this.userInput = userInput.replace(" ", "%20");
-    }
+    public void setUserInput(String userInput) { this.userInput = userInput; }
     public void setUri(URI uri) { this.uri = uri; }
     public void setReply(Reply reply) { this.reply = reply; }
     public void setError(Exception e) { this.error = e; }

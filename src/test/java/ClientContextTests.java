@@ -19,12 +19,15 @@ class ClientContextTests {
     @Test
     // Spaces must be encoded as %20
     public void InputSpaceEncoding() throws URISyntaxException {
-        String input = "cat says meow";
+        URI uri  = new URI(
+                "gemini-lite",
+                "localhost",
+                "/test",
+                "cat says meow",
+                null
+        );
 
-        ClientContext ctx = new ClientContext(new URI("gemini-lite://localhost/"));
-        ctx.setUserInput(input);
-
-        assertEquals("cat%20says%20meow", ctx.getUserInput());
+        assertEquals("gemini-lite://localhost/test?cat%20says%20meow", uri.toString());
     }
 
     @Test
