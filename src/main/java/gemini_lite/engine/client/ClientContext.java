@@ -12,6 +12,7 @@ public class ClientContext {
     URI uri;
     Reply reply;
     Socket socket;
+    double backoff = 0.5;
     Exception error;
     int redirectCount;
     String userInput; // CLI arg[1] optional input

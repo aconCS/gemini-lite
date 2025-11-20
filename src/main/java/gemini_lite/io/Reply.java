@@ -65,7 +65,7 @@ public abstract class Reply {
         String[] parts = header.split("\\s+",2);
 
         if (parts.length < 2) {
-            throw new GeminiSyntaxException("Missing metadata in header");
+            throw new GeminiSyntaxException(51, "Missing metadata in header");
         }
 
         String statusString = parts[0];
@@ -75,16 +75,16 @@ public abstract class Reply {
             throw new GeminiSyntaxException("Invalid status code format. Expected format (1-5 DIGIT), e.g. '20'");
         }
 
-        if (metadata == null || metadata.isEmpty()) {
-            throw new GeminiSyntaxException("Missing metadata in Reply");
-        }
-
         int status = Integer.parseInt(statusString);
         int category = status / 10;
 
         byte[] bodyArray = new byte[0];
 
         if (category == 2){
+            if (metadata == null || metadata.isEmpty()) {
+                throw new GeminiSyntaxException("Missing mimetype in success reply");
+            }
+
             ByteArrayOutputStream bodyBytes = new ByteArrayOutputStream();
             byte[] buf = new byte[1024];
             int n;
