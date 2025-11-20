@@ -65,7 +65,7 @@ public abstract class Reply {
         String[] parts = header.split("\\s+",2);
 
         String statusString = parts[0];
-        String metadata = parts[1];
+        String metadata = parts[1] == null ?  "" : parts[1];
 
         if (statusString.length() != 2) {
             throw new GeminiSyntaxException("Invalid status code format. Expected format (1-5 DIGIT), e.g. '20'");
@@ -76,7 +76,7 @@ public abstract class Reply {
 
         byte[] bodyArray = new byte[0];
 
-        if (metadata == null || metadata.isEmpty()) {
+        if (metadata.isEmpty()) {
             if (category == 1) {
                 throw new GeminiSyntaxException("Missing prompt in input reply");
             }
