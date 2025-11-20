@@ -1,7 +1,6 @@
 package gemini_lite.io.replies;
 
 import gemini_lite.io.Reply;
-import gemini_lite.io.exceptions.GeminiSyntaxException;
 
 import java.io.IOException;
 import java.io.OutputStream;

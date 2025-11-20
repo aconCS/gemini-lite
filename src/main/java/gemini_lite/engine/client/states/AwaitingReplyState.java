@@ -2,10 +2,9 @@ package gemini_lite.engine.client.states;
 
 import gemini_lite.engine.client.ClientContext;
 import gemini_lite.io.Reply;
-import gemini_lite.io.exceptions.GeminiSyntaxException;
+import gemini_lite.io.exceptions.InvalidGeminiException;
 
 import java.io.IOException;
-import java.rmi.ServerError;
 
 public class AwaitingReplyState implements ClientState{
     @Override
@@ -13,7 +12,7 @@ public class AwaitingReplyState implements ClientState{
         try {
             Reply reply = Reply.parse(ctx.getInputStream());
             ctx.setReply(reply);
-        } catch (GeminiSyntaxException e) {
+        } catch (InvalidGeminiException e) {
             System.err.println("Syntax Error while parsing reply: " + e.getMessage());
             ctx.setError(e);
         } catch (IOException e) {

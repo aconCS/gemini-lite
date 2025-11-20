@@ -2,7 +2,7 @@ package gemini_lite.engine.client.states;
 
 import gemini_lite.engine.client.ClientContext;
 import gemini_lite.io.Request;
-import gemini_lite.io.exceptions.GeminiSyntaxException;
+import gemini_lite.io.exceptions.InvalidGeminiException;
 
 import java.io.IOException;
 
@@ -13,7 +13,7 @@ public class SendingRequestState implements ClientState{
             Request request = new Request(ctx.getURI());
             request.format(ctx.getOutputStream());
 
-        } catch (GeminiSyntaxException e) {
+        } catch (InvalidGeminiException e) {
             System.err.println("Protocol error: " + e.getMessage());
             ctx.setError(e);
         } catch (IOException e) {

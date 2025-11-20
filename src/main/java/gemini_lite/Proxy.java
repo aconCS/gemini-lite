@@ -1,21 +1,5 @@
 package gemini_lite;
 
-import gemini_lite.engine.client.ClientContext;
-import gemini_lite.engine.client.ClientEngine;
-import gemini_lite.io.Reply;
-import gemini_lite.io.Request;
-import gemini_lite.io.exceptions.GeminiSyntaxException;
-import gemini_lite.io.replies.TempFailReply;
-import gemini_lite.util.FileSystemRequestHandler;
-import gemini_lite.util.RequestHandler;
-
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.ServerSocket;
-import java.net.Socket;
-
 public class Proxy {
 
     private static final int DEFAULT_PORT = 9999;

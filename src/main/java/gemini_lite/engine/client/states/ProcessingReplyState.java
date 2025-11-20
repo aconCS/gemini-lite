@@ -2,7 +2,8 @@ package gemini_lite.engine.client.states;
 
 import gemini_lite.engine.client.ClientContext;
 import gemini_lite.io.Reply;
-import gemini_lite.io.exceptions.GeminiSyntaxException;
+import gemini_lite.io.exceptions.InvalidGeminiException;
+import gemini_lite.io.exceptions.ValidGeminiException;
 
 public class ProcessingReplyState implements ClientState {
 
@@ -18,7 +19,7 @@ public class ProcessingReplyState implements ClientState {
         int status = reply.getStatus();
 
         if (status < 10 || status > 59){
-            ctx.setError(new GeminiSyntaxException("Unhandled Gemini status code: " + status));
+            ctx.setError(new InvalidGeminiException("Unhandled Gemini status code: " + status));
             return;
         }
 
@@ -30,7 +31,7 @@ public class ProcessingReplyState implements ClientState {
         String meta = reply.getMeta();
         if (status >= 40 && status != 44) {
             System.err.println("Status: " + status + "\nError: " + meta);
-            ctx.setError(new GeminiSyntaxException(meta));
+            ctx.setError(new ValidGeminiException(status, meta));
         }
     }
 
@@ -49,8 +50,8 @@ public class ProcessingReplyState implements ClientState {
         } else if (status == 44){
             return new ConnectingState();
         } else {
-            GeminiSyntaxException gse = new GeminiSyntaxException(status, "Unhandled Gemini status code: " + status);
-            System.err.println(gse.getStatusCode() + " " + gse.getMessage());
+            InvalidGeminiException gse = new InvalidGeminiException("Unhandled Gemini status code: " + status);
+            System.err.println(gse.getMessage());
             ctx.setError(gse);
             return new ErrorState();
         }

@@ -2,7 +2,7 @@ package gemini_lite;
 
 import gemini_lite.io.Reply;
 import gemini_lite.io.Request;
-import gemini_lite.io.exceptions.GeminiSyntaxException;
+import gemini_lite.io.exceptions.ValidGeminiException;
 import gemini_lite.io.replies.TempFailReply;
 import gemini_lite.util.FileSystemRequestHandler;
 import gemini_lite.util.RequestHandler;
@@ -65,7 +65,7 @@ public class Server {
 
                 reply.format(out);
 
-            } catch (GeminiSyntaxException e) {
+            } catch (ValidGeminiException e) {
                 System.err.println("Protocol error from " + socket.getInetAddress() + "-> " + e.getMessage());
                 new TempFailReply(e.getStatusCode(), e.getMessage()).format(out);
             } catch (IOException e) {

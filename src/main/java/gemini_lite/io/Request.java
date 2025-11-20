@@ -1,6 +1,6 @@
 package gemini_lite.io;
 
-import gemini_lite.io.exceptions.GeminiSyntaxException;
+import gemini_lite.io.exceptions.ValidGeminiException;
 
 import java.io.*;
 import java.net.URI;
@@ -34,7 +34,7 @@ public class Request implements Serializable {
         while ((curr = in.read()) != -1) {
             if (curr == '\n') {
                 if (prev != '\r'){
-                    throw new GeminiSyntaxException(59, "Invalid line terminator: Expected CRLF");
+                    throw new ValidGeminiException(59, "Invalid line terminator: Expected CRLF");
                 }
 
                 byte[] data = buffer.toByteArray();
@@ -46,7 +46,7 @@ public class Request implements Serializable {
                 // Ensure URI is smaller than 1024 bytes
                 int uriSize = buffer.size() - 1; // Exclude \r that was written in buffer
                 if (uriSize > 1024) {
-                    throw new GeminiSyntaxException(59, "Request exceeds 1024 bytes");
+                    throw new ValidGeminiException(59, "Request exceeds 1024 bytes");
                 }
 
                 // Normalize empty path
@@ -54,7 +54,7 @@ public class Request implements Serializable {
                     try{
                         uri = new URI(uri.getScheme(), uri.getAuthority(), "/", uri.getQuery(), null);
                     } catch (URISyntaxException e){
-                        throw new GeminiSyntaxException(59, "Failed to normalize URI's path");
+                        throw new ValidGeminiException(59, "Failed to normalize URI's path");
                     }
                 }
                 return new Request(uri);
@@ -63,7 +63,7 @@ public class Request implements Serializable {
             buffer.write(curr);
             prev = curr;
         }
-        throw new GeminiSyntaxException(59, "Missing CRLF sequence");
+        throw new ValidGeminiException(59, "Missing CRLF sequence");
     }
 
     /**
@@ -75,16 +75,16 @@ public class Request implements Serializable {
      * 4. Ensure gemini scheme is being used.
      * @param uri URI to be validated
      */
-    private static void validateURI (URI uri) throws GeminiSyntaxException {
+    private static void validateURI (URI uri) throws ValidGeminiException {
         if (uri.getUserInfo() != null) {
-            throw new GeminiSyntaxException(59, "URI must not contain userinfo");
+            throw new ValidGeminiException(59, "URI must not contain userinfo");
         }
         if (uri.getFragment() != null) {
-            throw new GeminiSyntaxException(59, "URI must not contain fragment");
+            throw new ValidGeminiException(59, "URI must not contain fragment");
         }
 
         if (!"gemini-lite".equalsIgnoreCase(uri.getScheme())) {
-            throw new GeminiSyntaxException(59, "Invalid scheme (expected gemini-lite)");
+            throw new ValidGeminiException( 59, "Invalid scheme (expected gemini-lite)");
         }
     }
 

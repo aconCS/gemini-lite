@@ -1,4 +1,3 @@
-import gemini_lite.io.exceptions.GeminiSyntaxException;
 import gemini_lite.io.Request;
 import org.junit.jupiter.api.Test;
 

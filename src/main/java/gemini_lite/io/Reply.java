@@ -1,6 +1,6 @@
 package gemini_lite.io;
 
-import gemini_lite.io.exceptions.GeminiSyntaxException;
+import gemini_lite.io.exceptions.InvalidGeminiException;
 import gemini_lite.io.replies.*;
 
 import java.io.*;
@@ -44,22 +44,22 @@ public abstract class Reply {
 
         // Check if currByte pointer has reached EOF
         if (curr == -1){
-            throw new GeminiSyntaxException("Missing CRLF sequence in reply: " + headerBytes.toString(StandardCharsets.UTF_8));
+            throw new InvalidGeminiException("Missing CRLF sequence in reply: " + headerBytes.toString(StandardCharsets.UTF_8));
         }
 
         if (headerBytes.size() == 0) {
-            throw new GeminiSyntaxException("Empty header");
+            throw new InvalidGeminiException("Empty header");
         }
 
         // Validate Header
         String header = headerBytes.toString(StandardCharsets.UTF_8);
 
         if (header.startsWith("\uFEFF")) {
-            throw new GeminiSyntaxException("Header MUST NOT start with Byte Order Mark");
+            throw new InvalidGeminiException("Header MUST NOT start with Byte Order Mark");
         }
 
         if (header.length() < 2){
-            throw new GeminiSyntaxException("Header is too short");
+            throw new InvalidGeminiException("Header is too short");
         }
 
         String[] parts = header.split("\\s+",2);
@@ -68,7 +68,7 @@ public abstract class Reply {
         String metadata = parts.length < 2 ?  "" : parts[1];
 
         if (statusString.length() != 2) {
-            throw new GeminiSyntaxException("Invalid status code format. Expected format (1-5 DIGIT), e.g. '20'");
+            throw new InvalidGeminiException("Invalid status code format. Expected format (1-5 DIGIT), e.g. '20'");
         }
 
         int status = Integer.parseInt(statusString);
@@ -78,10 +78,10 @@ public abstract class Reply {
 
         if (metadata.isEmpty()) {
             if (category == 1) {
-                throw new GeminiSyntaxException("Missing prompt in input reply");
+                throw new InvalidGeminiException("Missing prompt in input reply");
             }
             if (category == 2) {
-                throw new GeminiSyntaxException("Missing mimetype in success reply");
+                throw new InvalidGeminiException("Missing mimetype in success reply");
             }
         }
 
@@ -101,7 +101,7 @@ public abstract class Reply {
             case 3 -> new RedirectReply(status, metadata);
             case 4 -> new TempFailReply(status, metadata);
             case 5 -> new PermFailReply(status, metadata);
-            default -> throw new GeminiSyntaxException("Unknown status code: " + status);
+            default -> throw new InvalidGeminiException("Unknown status code: " + status);
         };
     }
 

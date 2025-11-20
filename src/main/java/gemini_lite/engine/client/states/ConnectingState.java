@@ -1,7 +1,8 @@
 package gemini_lite.engine.client.states;
 
 import gemini_lite.engine.client.ClientContext;
-import gemini_lite.io.exceptions.GeminiSyntaxException;
+import gemini_lite.io.exceptions.InvalidGeminiException;
+import gemini_lite.io.exceptions.ValidGeminiException;
 
 import java.io.IOException;
 import java.net.Socket;
@@ -19,7 +20,7 @@ public class ConnectingState implements ClientState{
 
         if (host == null){
             System.err.println("Invalid Gemini URL: " + uri + ". Host not found");
-            ctx.setError(new GeminiSyntaxException(59, "Host not found"));
+            ctx.setError(new ValidGeminiException(59, "Host not found"));
             return;
         }
 

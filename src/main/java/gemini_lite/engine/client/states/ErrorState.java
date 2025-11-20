@@ -1,9 +1,7 @@
 package gemini_lite.engine.client.states;
 
 import gemini_lite.engine.client.ClientContext;
-import gemini_lite.io.Reply;
-import gemini_lite.io.exceptions.GeminiSyntaxException;
-import gemini_lite.io.replies.TempFailReply;
+import gemini_lite.io.exceptions.ValidGeminiException;
 
 public class ErrorState implements ClientState {
     @Override
@@ -11,12 +9,11 @@ public class ErrorState implements ClientState {
         if (ctx.getSocket() != null && !ctx.getSocket().isClosed()) {
             try { ctx.getSocket().close(); } catch (Exception _) {}
         }
-        if (ctx.getError() instanceof GeminiSyntaxException) {
-            int status = ((GeminiSyntaxException) ctx.getError()).getStatusCode();
-            if (status != -1) {
-                System.exit(status);
-            }
+        if (ctx.getError() instanceof ValidGeminiException) {
+            int status = ((ValidGeminiException) ctx.getError()).getStatusCode();
+            System.exit(status);
         }
+
         System.exit(1);
     }
 
