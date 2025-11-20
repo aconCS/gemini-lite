@@ -15,6 +15,7 @@ public class ConnectingState implements ClientState{
     @Override
     public void handle(ClientContext ctx) {
         URI uri = ctx.getURI();
+        System.err.println("I AM ALIVE" + uri);
         String host = uri.getHost();
         int port = uri.getPort() == -1 ? GEMINI_LITE_PORT : uri.getPort();
 
@@ -34,7 +35,7 @@ public class ConnectingState implements ClientState{
 
         try {
             Socket socket = new Socket(host, port);
-            socket.setSoTimeout(5000);
+            socket.setSoTimeout(10000);
             ctx.setSocket(socket);
         } catch (IOException e) {
             System.err.println("Status 50: " + e.getMessage() + "\n I/O Error: " + e.getMessage());

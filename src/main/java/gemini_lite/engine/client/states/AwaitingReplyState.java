@@ -12,6 +12,7 @@ public class AwaitingReplyState implements ClientState{
         try {
             Reply reply = Reply.parse(ctx.getInputStream());
             ctx.setReply(reply);
+            System.err.println("I HAVE RECEIVED REPLY: " + reply);
         } catch (InvalidGeminiException e) {
             System.err.println("Syntax Error while parsing reply: " + e.getMessage());
             ctx.setError(e);

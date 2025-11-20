@@ -86,7 +86,7 @@ public class ClientStateTransitionTests {
         ClientState state = new AwaitingInputState();
         ClientContext ctx = new ClientContext(new URI("gemini-lite://localhost/"));
 
-        assertEquals(SendingRequestState.class, state.next(ctx).getClass());
+        assertEquals(ConnectingState.class, state.next(ctx).getClass());
     }
 
     @Test

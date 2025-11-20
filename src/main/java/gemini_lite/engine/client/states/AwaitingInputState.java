@@ -20,6 +20,7 @@ public class AwaitingInputState implements ClientState {
         if (input != null) {
             try {
                 String uriString = ctx.getURI().toString() + "?" + input;
+                System.err.println("I HAVE BEEN READ: " + uriString);
                 ctx.setUri(new URI(uriString));
                 return;
             } catch (URISyntaxException e){
@@ -51,6 +52,6 @@ public class AwaitingInputState implements ClientState {
     @Override
     public ClientState next(ClientContext ctx) {
         if (ctx.hasError()) return new ErrorState();
-        return new SendingRequestState();
+        return new ConnectingState();
     }
 }
