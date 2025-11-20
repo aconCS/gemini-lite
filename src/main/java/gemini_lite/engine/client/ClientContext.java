@@ -12,7 +12,7 @@ public class ClientContext {
     URI uri;
     Reply reply;
     Socket socket;
-    double backoff = 0.5;
+    long backoff = 250; // In Milliseconds
     Exception error;
     int redirectCount;
     String userInput; // CLI arg[1] optional input
@@ -53,5 +53,5 @@ public class ClientContext {
     public boolean hasError() { return error != null; }
     public int getRedirectCount() { return redirectCount; }
     public Exception getError() { return error; }
-    public double getBackoff() { return backoff; }
+    public long getBackoff() { return backoff; }
 }
