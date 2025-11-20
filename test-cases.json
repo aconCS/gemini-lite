@@ -19,7 +19,7 @@
     "url": "gemini-lite://localhost/cat.txt?meow",
     "transactions": [
       {
-        "reply": "30 gemini-lite://localhost/dog.txt",
+        "reply": "30 gemini-lite://localhost/dog.txt\r\n",
         "url" : "gemini-lite://localhost/cat.txt?meow"
       },
       {
