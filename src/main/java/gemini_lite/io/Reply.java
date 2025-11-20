@@ -93,7 +93,7 @@ public abstract class Reply {
             }
         }
 
-        if (metadata.getBytes().length < 1024) {
+        if (metadata.getBytes().length > 1024) {
             throw new InvalidGeminiException("Reply metadata must not exceed 1024 bytes");
         }
 
