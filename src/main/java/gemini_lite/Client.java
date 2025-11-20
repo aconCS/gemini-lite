@@ -21,9 +21,7 @@ public class Client {
 
             ClientContext ctx = new ClientContext(uri);
 
-            if (inputString != null ){
-                ctx.setUserInput(inputString);
-            }
+            ctx.setUserInput(inputString);
 
             new ClientEngine(ctx).run();
         } catch (URISyntaxException e ){

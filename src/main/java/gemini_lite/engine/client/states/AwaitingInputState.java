@@ -18,7 +18,7 @@ public class AwaitingInputState implements ClientState {
 
         if (input != null) {
             try {
-                String uriString = ctx.getURI().toString() + "?" + input;
+                String uriString = ctx.getURI().toString() + "?" + input + "\r\n";
                 ctx.setUri(new URI(uriString));
                 return;
             } catch (URISyntaxException e ){
