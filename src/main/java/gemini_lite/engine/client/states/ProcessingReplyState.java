@@ -30,12 +30,14 @@ public class ProcessingReplyState implements ClientState {
         */
         // TODO: BETTER ERROR HANDLING TO CATEGORIZE THE SYNTAX EXCEPTIONS INTO VALID AND INVALID ONES
         String meta = reply.getMeta();
-        if (status >= 40 && status != 44 && !ctx.hasError()) {
-            System.err.println("Status: " + status + "\nError: " + meta);
-            ctx.setError(new GeminiSyntaxException(status, meta));
-        } else {
-            System.err.println("Status: " + status + "\nError: " + meta);
-            ctx.setError(new GeminiSyntaxException("meta"));
+        if (status >= 40 && status != 44) {
+            if (ctx.hasError()) {
+                System.err.println("Status: " + status + "\nError: " + meta);
+                ctx.setError(new GeminiSyntaxException("meta"));
+            } else {
+                System.err.println("Status: " + status + "\nError: " + meta);
+                ctx.setError(new GeminiSyntaxException(status, meta));
+            }
         }
     }
 
