@@ -63,7 +63,7 @@
     "type": "server",
     "name": "Incoming request with userinfo portion in URI",
     "documents": {},
-    "request": "gemini-lite://cat:meow@localhost/",
+    "request": "gemini-lite://cat:meow@localhost/\r\n",
     "reply_regex": "^59( .*)?$",
     "body": "",
     "justification": "The server MUST reject request's with userinfo portions included in the URI as mentioned in the second paragraph of the Request section in the gemini specification documentation: https://geminiprotocol.net/docs/protocol-specification.gmi."
@@ -72,7 +72,7 @@
     "type": "server",
     "name": "Incoming request from malicious client that is trying to escape root directory",
     "documents": {},
-    "request": "gemini-lite://localhost/../../../../../../../../../../../../../../etc/passwd",
+    "request": "gemini-lite://localhost/../../../../../../../../../../../../../../etc/passwd\r\n",
     "reply_regex": "^5[0-9]( .*)?$",
     "body": "",
     "justification": "The server MUST stop clients from escaping the root directory as referenced from the 'Project Manual' at 'Requirement 3': 'Ensure your program cannot allow clients to request files from outside the specified document root directory. For example, retrieving gemini-lite://HOSTNAME/../../../../../../etc/passwd should not retrieve the contents of /etc/passwd'.}"
@@ -81,7 +81,7 @@
     "type": "server",
     "name": "Incoming request with fragment portion in URI",
     "documents": {},
-    "request": "gemini-lite://localhost/#cat",
+    "request": "gemini-lite://localhost/cat.txt#cat\r\n",
     "reply_regex": "^59( .*)?$",
     "body": "",
     "justification": "The server MUST reject requests with a userinfo portion in URI as referenced in https://geminiprotocol.net/docs/protocol-specification.gmi at section 'Requests' second paragraph."
@@ -90,7 +90,7 @@
     "type": "server",
     "name": "Incoming request looking for non-existent file",
     "documents": {},
-    "request": "gemini-lite://localhost/cat.txt",
+    "request": "gemini-lite://localhost/cat.txt\r\n",
     "reply_regex": "^51( .*)?$",
     "body": "",
     "justification": "The server MUST send a reply with Status code 51 in the case where the specified file does not exist as referenced in https://geminiprotocol.net/docs/protocol-specification.gmi at the 'Permanent Failure' subsection in the 'Status Code' section."
