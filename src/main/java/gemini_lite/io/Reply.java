@@ -80,6 +80,12 @@ public abstract class Reply {
 
         byte[] bodyArray = new byte[0];
 
+        if (category == 1) {
+            if (metadata == null || metadata.isEmpty()) {
+                throw new GeminiSyntaxException("Missing prompt in input reply");
+            }
+        }
+
         if (category == 2){
             if (metadata == null || metadata.isEmpty()) {
                 throw new GeminiSyntaxException("Missing mimetype in success reply");
