@@ -46,20 +46,12 @@ public class Proxy {
                 System.out.println("Incoming Request -> " + req);
 
                 // Send Request to Server acting as client
-                // TODO: ask if Proxy must do error checking
-                // TODO: this will currently not work with inputs (i think) so i will fix it.
-                // Current assumption is that the only time proxy will need to talk to client is on final reply or required input
-                // Could probably be fixed with a slightly modified ClientEngine called ProxyEngine or smth.
-
+                // Replies to Client handled in ProxyRelayState
                 ClientContext ctx = new ClientContext(req.getUri());
+                ctx.setDownstreamSocket(socket);
                 ctx.setProxy(true);
                 new ClientEngine(ctx).run();
 
-                // Receive Reply from server
-                Reply reply = ctx.getReply();
-
-                // Send reply to client acting as server
-                reply.format(out);
             } catch (ValidGeminiException e) {
                 // TODO: appropriate proxy error handling
                 System.err.println("Protocol error from " + socket.getInetAddress() + "-> " + e.getMessage());

@@ -11,7 +11,7 @@ public class SendingRequestState implements ClientState{
     public void handle(ClientContext ctx) {
         try {
             Request request = new Request(ctx.getURI());
-            request.format(ctx.getOutputStream());
+            request.format(ctx.getUpstreamOut());
 
         } catch (InvalidGeminiException e) {
             System.err.println("Protocol error: " + e.getMessage());

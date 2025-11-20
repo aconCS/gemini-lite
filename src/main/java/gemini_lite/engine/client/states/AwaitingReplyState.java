@@ -10,7 +10,7 @@ public class AwaitingReplyState implements ClientState{
     @Override
     public void handle(ClientContext ctx) {
         try {
-            Reply reply = Reply.parse(ctx.getInputStream());
+            Reply reply = Reply.parse(ctx.getUpstreamIn());
             ctx.setReply(reply);
         } catch (InvalidGeminiException e) {
             System.err.println("Syntax Error while parsing reply: " + e.getMessage());

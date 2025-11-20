@@ -11,14 +11,17 @@ import java.net.URI;
 public class ClientContext {
     URI uri;
     Reply reply;
-    Socket socket;
+    Socket upstreamSocket;
+    Socket downstreamSocket;
     long backoff = 50; // In Milliseconds
     Exception error;
     int redirectCount;
     boolean isProxy;
     String userInput; // CLI arg[1] optional input
-    InputStream inStream;
-    OutputStream outStream;
+    InputStream upstreamIn;
+    OutputStream upstreamOut;
+    InputStream downstreamIn;
+    OutputStream downstreamOut;
 
     public ClientContext(URI uri){
         this.uri = uri;
@@ -26,14 +29,19 @@ public class ClientContext {
     }
 
     // Setter & Getters
-    public void setSocket(Socket socket) throws IOException {
-        this.socket = socket;
-        this.inStream = socket.getInputStream();
-        this.outStream = socket.getOutputStream();
+    public void setDownstreamSocket(Socket socket) throws IOException {
+        this.downstreamSocket = socket;
+        this.downstreamIn = socket.getInputStream();
+        this.downstreamOut = socket.getOutputStream();
+    }
+    public void setUpstreamSocket(Socket socket) throws IOException {
+        this.upstreamSocket = socket;
+        this.upstreamIn = socket.getInputStream();
+        this.upstreamOut = socket.getOutputStream();
     }
     public void setUserInput(String userInput) {
-        if (userInput == null ) {
-            this.userInput = userInput;
+        if (userInput == null) {
+            this.userInput = null;
             return;
         }
 
@@ -48,9 +56,12 @@ public class ClientContext {
 
     public URI getURI() { return uri; }
     public String getUserInput() { return userInput; }
-    public Socket getSocket() { return socket; }
-    public InputStream getInputStream() { return inStream; }
-    public OutputStream getOutputStream() { return outStream; }
+    public Socket getUpstreamSocket() { return upstreamSocket; }
+    public Socket getDownstreamSocket() { return downstreamSocket; }
+    public InputStream getDownstreamIn() { return downstreamIn; }
+    public OutputStream getDownstreamOut() { return downstreamOut; }
+    public InputStream getUpstreamIn() { return upstreamIn; }
+    public OutputStream getUpstreamOut() { return upstreamOut; }
     public Reply getReply() { return reply; }
     public boolean hasError() { return error != null; }
     public int getRedirectCount() { return redirectCount; }

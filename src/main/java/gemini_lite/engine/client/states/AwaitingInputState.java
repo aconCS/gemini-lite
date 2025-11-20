@@ -8,6 +8,7 @@ import java.io.Console;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Arrays;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 
@@ -36,13 +37,20 @@ public class AwaitingInputState implements ClientState {
         Console console = System.console();
 
         if (console == null) {
-            System.err.println("No console available, using Scanner(System.in) as headless fallback");
-            Scanner scanner = new Scanner(System.in);
-            input = scanner.nextLine();
+            try {
+                System.err.println("No console available, using Scanner(System.in) as headless fallback");
+                Scanner scanner = new Scanner(System.in);
+                input = scanner.nextLine();
+            } catch (NoSuchElementException e){
+                System.err.println("No input passed in scanner, continuing...");
+            }
+
         } else {
             input = (reply.getStatus() == 11)
                     ? Arrays.toString(console.readPassword(reply.getMeta()))
                     : console.readLine(reply.getMeta());
+
+
         }
 
         try {

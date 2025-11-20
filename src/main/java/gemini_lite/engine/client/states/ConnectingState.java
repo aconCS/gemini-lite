@@ -1,7 +1,6 @@
 package gemini_lite.engine.client.states;
 
 import gemini_lite.engine.client.ClientContext;
-import gemini_lite.io.exceptions.InvalidGeminiException;
 import gemini_lite.io.exceptions.ValidGeminiException;
 
 import java.io.IOException;
@@ -33,9 +32,9 @@ public class ConnectingState implements ClientState{
         }
 
         try {
-            Socket socket = new Socket(host, port);
-            socket.setSoTimeout(10000);
-            ctx.setSocket(socket);
+            Socket upstreamsocket = new Socket(host, port);
+            upstreamsocket.setSoTimeout(10000);
+            ctx.setUpstreamSocket(upstreamsocket);
         } catch (IOException e) {
             System.err.println("Status 50: " + e.getMessage() + "\n I/O Error: " + e.getMessage());
             ctx.setError(e);
