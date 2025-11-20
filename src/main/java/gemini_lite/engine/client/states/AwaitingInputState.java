@@ -7,41 +7,43 @@ import java.io.Console;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Arrays;
+import java.util.Scanner;
 
 
-// TODO: Change the whole logic of this because the CLI passed in arg is in the form of {input: String} while here I expect a normal CLI.
 public class AwaitingInputState implements ClientState {
     @Override
     public void handle(ClientContext ctx) {
         Reply reply = ctx.getReply();
         String input = ctx.getUserInput();
 
-        if (input == null) {
-            Console console = System.console();
-
-            if (console == null) {
-                System.err.println("No console available");
-                ctx.setError(new IllegalStateException("No console available to receive input."));
+        if (input != null) {
+            try {
+                String uriString = ctx.getURI().toString() + "?" + input;
+                ctx.setUri(new URI(uriString));
                 return;
+            } catch (URISyntaxException e ){
+                System.err.println("Invalid URL " + e.getMessage());
+                System.exit(1);
             }
+        }
 
-            if (reply.getStatus() == 11){
-                input = Arrays.toString(console.readPassword(reply.getMeta()));
-            } else {
-                input = console.readLine(reply.getMeta());
-            }
-            ctx.setUserInput(input);
+        Console console = System.console();
+
+        if (console == null) {
+            System.err.println("No console available, using Scanner(System.in) as headless fallback");
+            Scanner scanner = new Scanner(System.in);
+            input = scanner.nextLine();
+        } else {
+            input = (reply.getStatus() == 11)
+                    ? Arrays.toString(console.readPassword(reply.getMeta()))
+                    : console.readLine(reply.getMeta());
         }
 
         try {
-            // I could have used the input variable, but my brain won't let me
-            // I'll call ctx.getUserInput() to make sure it's up to date. (sanity check)
-            // TODO: Write unit test that will check this logic
-            URI uri = new URI(ctx.getUserInput());
-            ctx.setUri(uri);
-        } catch (URISyntaxException e ){
-            System.err.println("Invalid URL " + e.getMessage());
-            System.exit(1);
+            ctx.setUri(new URI(input));
+        } catch (URISyntaxException e) {
+            System.err.println("Error while parsing input URI from console: " + e.getMessage());
+            ctx.setError(e);
         }
     }
 

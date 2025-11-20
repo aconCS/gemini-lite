@@ -36,7 +36,6 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 public class ClientStateTransitionTests {
 
-    // TODO: Ask if I should do the state.handle() in unit tests
     @Test
     public void ConnectingRequestTransition() throws Exception {
         ClientState state = new ConnectingState();

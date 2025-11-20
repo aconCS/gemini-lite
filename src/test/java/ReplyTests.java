@@ -16,12 +16,32 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class ReplyTests {
 
     @Test
-    public void SimplePassword() throws IOException {
+    // Parse simple input reply
+    public void SimpleInputParser() throws IOException {
         String simpleReply = "11 Password required\r\n";
-        InputStream stream = new ByteArrayInputStream(simpleReply.getBytes());
 
-        Reply reply = Reply.parse(stream);
+        InputStream inStream = new ByteArrayInputStream(simpleReply.getBytes());
+        Reply reply = Reply.parse(inStream);
 
         assertEquals(simpleReply, reply.toString());
     }
+
+    @Test
+    // Parse emojis
+    public void EmojiParse() throws IOException {
+        String emojiReply = "50 😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎" +
+                "😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎" +
+                "😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎" +
+                "😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎" +
+                "😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎" +
+                "😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎" +
+                "😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎\r\n";
+
+        InputStream inStream = new ByteArrayInputStream(emojiReply.getBytes());
+        Reply reply = Reply.parse(inStream);
+
+        assertEquals(emojiReply, reply.toString());
+    }
+
+
 }

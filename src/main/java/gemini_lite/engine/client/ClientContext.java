@@ -14,7 +14,7 @@ public class ClientContext {
     Socket socket;
     Exception error;
     int redirectCount;
-    String userInput;
+    String userInput; // CLI arg[1] optional input
     InputStream inStream;
     OutputStream outStream;
 
@@ -29,7 +29,7 @@ public class ClientContext {
         this.inStream = socket.getInputStream();
         this.outStream = socket.getOutputStream();
     }
-    public void setUserInput(String userInput) {this.userInput = userInput; }
+    public void setUserInput(String userInput) {this.userInput = userInput.replace(" ", "%20"); }
     public void setUri(URI uri) { this.uri = uri; }
     public void setReply(Reply reply) { this.reply = reply; }
     public void setError(Exception e) { this.error = e; }
