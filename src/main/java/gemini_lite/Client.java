@@ -20,7 +20,10 @@ public class Client {
             URI uri = new URI(urlString);
 
             ClientContext ctx = new ClientContext(uri);
-            ctx.setUserInput(inputString);
+
+            if (inputString != null ){
+                ctx.setUserInput(inputString);
+            }
 
             new ClientEngine(ctx).run();
         } catch (URISyntaxException e ){
