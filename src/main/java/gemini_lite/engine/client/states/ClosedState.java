@@ -2,9 +2,19 @@ package gemini_lite.engine.client.states;
 
 import gemini_lite.engine.client.ClientContext;
 
+import java.io.IOException;
+
 public class ClosedState implements ClientState {
     @Override
     public void handle(ClientContext ctx) {
+        if (ctx.isProxy()) {
+            try {
+                ctx.getReply().format(ctx.getDownstreamOut());
+            } catch (IOException e) {
+                System.err.println("Error while formatting reply from proxy to client" + e.getMessage());
+            }
+        }
+
         closeSockets(ctx);
     }
 
