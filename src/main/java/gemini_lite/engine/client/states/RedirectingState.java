@@ -2,11 +2,8 @@ package gemini_lite.engine.client.states;
 
 import gemini_lite.engine.client.ClientContext;
 
-import javax.print.URIException;
 import java.net.URI;
-import java.rmi.ServerError;
 import java.util.HashSet;
-import java.util.Set;
 
 public class RedirectingState implements ClientState {
     private static final int MAX_REDIRECTS = 5;

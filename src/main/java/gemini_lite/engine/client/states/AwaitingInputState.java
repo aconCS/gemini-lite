@@ -2,7 +2,6 @@ package gemini_lite.engine.client.states;
 
 import gemini_lite.engine.client.ClientContext;
 import gemini_lite.io.Reply;
-import gemini_lite.io.replies.InputReply;
 
 import java.io.Console;
 import java.net.URI;
@@ -78,7 +77,6 @@ public class AwaitingInputState implements ClientState {
     @Override
     public ClientState next(ClientContext ctx) {
         if (ctx.hasError()) return new ErrorState();
-        if (ctx.isProxy()) return new ProxyRelayState();
         return new ConnectingState();
     }
 }

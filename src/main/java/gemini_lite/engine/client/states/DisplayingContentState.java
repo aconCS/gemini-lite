@@ -20,6 +20,7 @@ public class DisplayingContentState implements ClientState {
         if (ctx.isProxy()) {
             try {
                 ctx.getReply().format(ctx.getDownstreamOut());
+                return;
             } catch (IOException e) {
                 System.err.println("Error while formatting reply from proxy to client" + e.getMessage());
             }
