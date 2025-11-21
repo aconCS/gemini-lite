@@ -52,7 +52,8 @@ public class Proxy {
                 ctx.setProxy(true);
 
                 new ClientEngine(ctx).run();
-                out.flush();
+
+
             } catch (ValidGeminiException e) {
                 // TODO: appropriate proxy error handling
                 System.err.println("Protocol error from " + socket.getInetAddress() + "-> " + e.getMessage());

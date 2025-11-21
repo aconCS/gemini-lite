@@ -6,7 +6,6 @@ public class ClosedState implements ClientState {
     @Override
     public void handle(ClientContext ctx) {
         closeSockets(ctx);
-        System.exit(0);
     }
 
     static void closeSockets(ClientContext ctx) {
