@@ -78,6 +78,7 @@ public class AwaitingInputState implements ClientState {
     @Override
     public ClientState next(ClientContext ctx) {
         if (ctx.hasError()) return new ErrorState();
+        if (ctx.isProxy()) return new ProxyRelayState();
         return new ConnectingState();
     }
 }

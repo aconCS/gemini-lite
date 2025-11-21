@@ -13,6 +13,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.URI;
 
 public class Proxy {
 
@@ -25,11 +26,10 @@ public class Proxy {
             System.out.println("gemini_lite.Proxy listening on port " + port + "...");
 
             while(true){
-                Socket socket = proxySocket.accept();
-                new Thread(() -> handleClient(socket)).start();
+                Socket downstreamSocket = proxySocket.accept();
+                new Thread(() -> handleClient(downstreamSocket)).start();
             }
         } catch (IOException e) {
-            // TODO: appropriate proxy error handling according to gemini protocol
             System.err.println("Error while setting up proxy: " + e.getMessage());
             System.exit(1);
         }
