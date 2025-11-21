@@ -15,6 +15,10 @@ public class AwaitingInputState implements ClientState {
 
     @Override
     public void handle(ClientContext ctx) {
+        if (ctx.isProxy()) {
+            return;
+        }
+
         Reply reply = ctx.getReply();
         String input = ctx.getUserInput();
 

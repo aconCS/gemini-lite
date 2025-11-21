@@ -27,7 +27,6 @@ public class ProcessingReplyState implements ClientState {
         /* From Project documentation -> If, however, any other reply status code is received (i.e. codes starting with 4 or 5),
         *  print a descriptive error message to System.err, and terminate with process exit code the same as the reply status code.
         */
-        // TODO: BETTER ERROR HANDLING TO CATEGORIZE THE SYNTAX EXCEPTIONS INTO VALID AND INVALID ONES
         String meta = reply.getMeta();
         if (status >= 40 && status != 44) {
             System.err.println("Status: " + status + "\nError: " + meta);
