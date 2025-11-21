@@ -55,7 +55,7 @@ public class Proxy {
                 new ClientEngine(ctx).run();
             } catch (UnknownHostException e) {
                 System.err.println("Error connecting proxy to unknown host ");
-                new PermFailReply(43, "Error connecting proxy to unknown host " + e.getMessage());
+                new PermFailReply(43, "Error connecting proxy to unknown host " + e.getMessage()).format(out);
             } catch (ValidGeminiException e) {
                 // TODO: appropriate proxy error handling
                 System.err.println("Protocol error from " + socket.getInetAddress() + "-> " + e.getMessage());
