@@ -6,14 +6,13 @@ import gemini_lite.io.Reply;
 import gemini_lite.io.Request;
 import gemini_lite.io.exceptions.InvalidGeminiException;
 import gemini_lite.io.exceptions.ValidGeminiException;
+import gemini_lite.io.replies.PermFailReply;
 import gemini_lite.io.replies.TempFailReply;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.net.ServerSocket;
-import java.net.Socket;
-import java.net.URI;
+import java.net.*;
 
 public class Proxy {
 
@@ -44,6 +43,8 @@ public class Proxy {
                 Request req = Request.parse(in);
                 System.out.println("Incoming Request -> " + req);
 
+                InetAddress _ = InetAddress.getByName(req.getUri().getHost());
+
                 // Send Request to Server acting as client
                 // Replies to Client handled in ProxyRelayState
 
@@ -52,8 +53,9 @@ public class Proxy {
                 ctx.setProxy(true);
 
                 new ClientEngine(ctx).run();
-
-
+            } catch (UnknownHostException e) {
+                System.err.println("Error connecting proxy to unknown host ");
+                new PermFailReply(43, "Error connecting proxy to unknown host " + e.getMessage());
             } catch (ValidGeminiException e) {
                 // TODO: appropriate proxy error handling
                 System.err.println("Protocol error from " + socket.getInetAddress() + "-> " + e.getMessage());
