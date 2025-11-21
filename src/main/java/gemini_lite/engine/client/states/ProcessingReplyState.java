@@ -38,6 +38,7 @@ public class ProcessingReplyState implements ClientState {
     @Override
     public ClientState next(ClientContext ctx) {
         if (ctx.hasError()) return new ErrorState();
+        if (ctx.isProxy()) return new ProxyRelayState();
 
         int status = ctx.getReply().getStatus();
 

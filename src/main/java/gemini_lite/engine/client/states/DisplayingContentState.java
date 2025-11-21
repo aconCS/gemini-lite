@@ -17,14 +17,6 @@ public class DisplayingContentState implements ClientState {
         Reply reply = ctx.getReply();
         byte[] body = ((SuccessReply) reply).getBody();
 
-        if (ctx.isProxy()) {
-            try {
-                ctx.getReply().format(ctx.getDownstreamOut());
-            } catch (IOException e) {
-                System.err.println("Error while formatting reply from proxy to client" + e.getMessage());
-            }
-        }
-
         try {
             System.out.write(body);
             System.out.flush();
