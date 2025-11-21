@@ -46,12 +46,13 @@ public class Proxy {
 
                 // Send Request to Server acting as client
                 // Replies to Client handled in ProxyRelayState
+
                 ClientContext ctx = new ClientContext(req.getUri());
                 ctx.setDownstreamSocket(socket);
                 ctx.setProxy(true);
 
                 new ClientEngine(ctx).run();
-
+                out.flush();
             } catch (ValidGeminiException e) {
                 // TODO: appropriate proxy error handling
                 System.err.println("Protocol error from " + socket.getInetAddress() + "-> " + e.getMessage());
