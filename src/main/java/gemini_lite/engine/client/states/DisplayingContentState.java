@@ -37,7 +37,6 @@ public class DisplayingContentState implements ClientState {
     @Override
     public ClientState next(ClientContext ctx) {
         if (ctx.hasError()) return new ErrorState();
-        if (ctx.isProxy()) return new ProxyRelayState();
         return new ClosedState();
     }
 }
