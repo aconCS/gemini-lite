@@ -104,7 +104,7 @@
         "reply" : "30 gemini-lite://invalid.hostname.leastfixedpoint.com\r\n"
       }
     ],
-    "request": "gemini-lite://invalid.hostname.leastfixedpoint.com/\r\n",
+    "request": "gemini-lite://localhost/redirect\r\n",
     "reply_regex": "^43( .*)?$",
     "body": "",
     "justification": "The client will be redirected to a URI with an unknown host therefore not completing a transaction and should trigger reply code 43 as per the 'Error Reporting' subsection in the 'Intermediaries(Proxy)' section in the gemini protocol specification: https://geminiprotocol.net/docs/protocol-specification.gmi. We know 'gemini-lite://invalid.hostname.leastfixedpoint.com/' is an unknown server because it is explicitly mentioned on the fourth statement in the 'Generalities' section in 'Test Case DSL' page: https://bcs2110-2025.um.leastfixedpoint.nl/tcdsl.html#transaction-objects"

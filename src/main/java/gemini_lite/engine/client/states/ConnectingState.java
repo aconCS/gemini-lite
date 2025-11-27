@@ -54,10 +54,9 @@ public class ConnectingState implements ClientState{
 
         try {
             Socket upstreamsocket = new Socket(host, port);
-            upstreamsocket.setSoTimeout(10000);
             ctx.setUpstreamSocket(upstreamsocket);
         } catch (IOException e) {
-            System.err.println("Status 50: " + e.getMessage() + "\n I/O Error: " + e.getMessage());
+            System.err.println("Status 50: " + e.getMessage() + "\nI/O Error: " + e.getMessage());
             ctx.setError(e);
         }
     }

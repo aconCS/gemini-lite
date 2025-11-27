@@ -22,6 +22,7 @@ public class ErrorState implements ClientState {
             int status = ((ValidGeminiException) ctx.getError()).getStatusCode();
             System.exit(status);
         }
+        System.exit(1);
     }
 
     @Override

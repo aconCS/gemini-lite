@@ -23,7 +23,8 @@ public class Client {
             ctx.setProxy(false);
             ctx.setUserInput(inputString);
 
-            new ClientEngine(ctx).run();
+            ClientEngine engine = new ClientEngine(ctx);
+            engine.run();
         } catch (URISyntaxException e ){
             System.err.println("Invalid URL " + e.getMessage());
             System.exit(1);
@@ -31,3 +32,6 @@ public class Client {
 
     }
 }
+
+// 217eda854c535696e8923174578b23d9cac83473
+// 217eda854c535696e8923174578b23d9cac83473
