@@ -1,4 +1,3 @@
-import gemini_lite.Client;
 import gemini_lite.engine.client.ClientContext;
 import gemini_lite.engine.client.states.*;
 import gemini_lite.io.replies.InputReply;
@@ -7,13 +6,7 @@ import gemini_lite.io.replies.SuccessReply;
 import org.junit.jupiter.api.Test;
 
 import java.io.*;
-import java.net.Socket;
 import java.net.URI;
-import java.net.URISyntaxException;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 

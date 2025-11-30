@@ -14,8 +14,8 @@ public class ClosedState implements ClientState {
                 System.err.println("Error while formatting reply from proxy to client" + e.getMessage());
             }
         }
-        System.exit(0);
         closeSockets(ctx);
+        System.exit(0);
     }
 
     static void closeSockets(ClientContext ctx) {

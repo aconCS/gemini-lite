@@ -5,7 +5,7 @@
     "url": "gemini-lite://localhost/cat.txt",
     "transactions": [
       {
-        "reply" : "20 text/plain; animal=cat;\r\nmeow",
+        "reply" : "20 text/plain; animal=cat\r\nmeow",
         "url" : "gemini-lite://localhost/cat.txt"
       }
     ],
