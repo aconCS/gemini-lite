@@ -37,13 +37,14 @@ public class ProcessingReplyState implements ClientState {
     @Override
     public ClientState next(ClientContext ctx) {
         if (ctx.hasError()) return new ErrorState();
-        if (ctx.isProxy()) return new ProxyRelayState();
 
         int status = ctx.getReply().getStatus();
 
         if (status >= 10 && status <= 19) {
+            if (ctx.isProxy()) return new ProxyRelayState();
             return new AwaitingInputState();
         } else if (status >= 20 && status <= 29) {
+            if (ctx.isProxy()) return new ProxyRelayState();
             return new DisplayingContentState();
         } else if (status >= 30 && status <= 39) {
             return new RedirectingState();
