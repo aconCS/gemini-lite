@@ -17,6 +17,7 @@ public class ErrorState implements ClientState {
                 System.err.println("Error while formatting reply from proxy to client" + e.getMessage());
             }
         }
+
         closeSockets(ctx);
         if (ctx.getError() instanceof ValidGeminiException) {
             int status = ((ValidGeminiException) ctx.getError()).getStatusCode();
