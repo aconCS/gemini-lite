@@ -45,7 +45,6 @@ public class Proxy {
 
                 // Send Request to Server acting as client
                 // Replies to Client handled in ProxyRelayState
-
                 ClientContext ctx = new ClientContext(req.getUri());
                 ctx.setDownstreamSocket(socket);
                 ctx.setProxy(true);
@@ -55,11 +54,9 @@ public class Proxy {
                 System.err.println("Error connecting proxy to unknown host ");
                 new PermFailReply(43, "Error connecting proxy to unknown host " + e.getMessage()).format(out);
             } catch (ValidGeminiException e) {
-                // TODO: appropriate proxy error handling
                 System.err.println("Protocol error from " + socket.getInetAddress() + "-> " + e.getMessage());
                 new TempFailReply(e.getStatusCode(), e.getMessage()).format(out);
             } catch (IOException e) {
-                // TODO: appropriate proxy error handling
                 System.err.println("I/O error on proxy from " + socket.getInetAddress() + "-> " + e.getMessage());
                 new TempFailReply(43, "Temporary server error on proxy").format(out);
             }

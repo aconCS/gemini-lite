@@ -18,7 +18,7 @@ class ClientContextTests {
     @Test
     // Spaces must be encoded as %20
     public void InputSpaceEncoding() throws URISyntaxException {
-        URI uri  = new URI(
+        URI uri = new URI(
                 "gemini-lite",
                 "localhost",
                 "/test",
