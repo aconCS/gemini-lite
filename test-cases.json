@@ -84,7 +84,7 @@
     "request": "gemini-lite://localhost/cat.txt#cat\r\n",
     "reply_regex": "^59( .*)?$",
     "body": "",
-    "justification": "The server MUST reject requests with a userinfo portion in URI as referenced in https://geminiprotocol.net/docs/protocol-specification.gmi at section 'Requests' second paragraph."
+    "justification": "The server MUST reject requests with a fragment portion in URI as referenced in https://geminiprotocol.net/docs/protocol-specification.gmi at section 'Requests' second paragraph."
   },
   {
     "type": "server",
