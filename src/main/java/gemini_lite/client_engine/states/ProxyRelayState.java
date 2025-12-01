@@ -17,7 +17,7 @@ public class ProxyRelayState implements ClientState {
         }
 
         // Wait for request if input
-        if (ctx.getReply().getStatus()/10 != 1) {
+        if (ctx.getReply().getStatus()/10 == 1) {
             try {
                 Request request = Request.parse(ctx.getDownstreamIn());
                 request.format(ctx.getUpstreamOut());
