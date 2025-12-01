@@ -1,7 +1,7 @@
 package gemini_lite;
 
-import gemini_lite.engine.client.ClientContext;
-import gemini_lite.engine.client.ClientEngine;
+import gemini_lite.client_engine.ClientContext;
+import gemini_lite.client_engine.ClientEngine;
 import java.net.URI;
 import java.net.URISyntaxException;
 

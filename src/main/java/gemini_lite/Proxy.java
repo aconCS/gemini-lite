@@ -1,10 +1,8 @@
 package gemini_lite;
 
-import gemini_lite.engine.client.ClientContext;
-import gemini_lite.engine.client.ClientEngine;
-import gemini_lite.io.Reply;
+import gemini_lite.client_engine.ClientContext;
+import gemini_lite.client_engine.ClientEngine;
 import gemini_lite.io.Request;
-import gemini_lite.io.exceptions.InvalidGeminiException;
 import gemini_lite.io.exceptions.ValidGeminiException;
 import gemini_lite.io.replies.PermFailReply;
 import gemini_lite.io.replies.TempFailReply;

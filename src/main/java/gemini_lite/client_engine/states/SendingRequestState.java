@@ -1,6 +1,6 @@
-package gemini_lite.engine.client.states;
+package gemini_lite.client_engine.states;
 
-import gemini_lite.engine.client.ClientContext;
+import gemini_lite.client_engine.ClientContext;
 import gemini_lite.io.Request;
 import gemini_lite.io.exceptions.InvalidGeminiException;
 

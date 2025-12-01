@@ -1,8 +1,8 @@
-package gemini_lite.engine.client;
+package gemini_lite.client_engine;
 
-import gemini_lite.engine.client.states.ClientState;
-import gemini_lite.engine.client.states.ClosedState;
-import gemini_lite.engine.client.states.ConnectingState;
+import gemini_lite.client_engine.states.ClientState;
+import gemini_lite.client_engine.states.ClosedState;
+import gemini_lite.client_engine.states.ConnectingState;
 
 public class ClientEngine {
     private final ClientContext ctx;

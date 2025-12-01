@@ -1,4 +1,4 @@
-package gemini_lite.engine.client;
+package gemini_lite.client_engine;
 
 import gemini_lite.io.Reply;
 
@@ -9,19 +9,19 @@ import java.net.Socket;
 import java.net.URI;
 
 public class ClientContext {
-    URI uri;
-    Reply reply;
-    Socket upstreamSocket;
-    Socket downstreamSocket;
-    long backoff = 50; // In Milliseconds
-    Exception error;
-    int redirectCount;
-    boolean isProxy;
-    String userInput; // CLI arg[1] optional input
-    InputStream upstreamIn;
-    OutputStream upstreamOut;
-    InputStream downstreamIn;
-    OutputStream downstreamOut;
+    private URI uri;
+    private Reply reply;
+    private Socket upstreamSocket;
+    private Socket downstreamSocket;
+    private long backoff = 50; // In Milliseconds
+    private Exception error;
+    private int redirectCount;
+    private boolean isProxy;
+    private String userInput; // CLI arg[1] optional input
+    private InputStream upstreamIn;
+    private OutputStream upstreamOut;
+    private InputStream downstreamIn;
+    private OutputStream downstreamOut;
 
     public ClientContext(URI uri){
         this.uri = uri;

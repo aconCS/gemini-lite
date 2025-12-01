@@ -1,11 +1,11 @@
-package gemini_lite.engine.client.states;
+package gemini_lite.client_engine.states;
 
-import gemini_lite.engine.client.ClientContext;
+import gemini_lite.client_engine.ClientContext;
 import gemini_lite.io.exceptions.ValidGeminiException;
 
 import java.io.IOException;
 
-import static gemini_lite.engine.client.states.ClosedState.closeSockets;
+import static gemini_lite.client_engine.states.ClosedState.closeSockets;
 
 public class ErrorState implements ClientState {
     @Override
