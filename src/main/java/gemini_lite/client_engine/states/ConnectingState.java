@@ -53,13 +53,18 @@ public class ConnectingState implements ClientState{
         }
 
         try {
-            Socket upstreamsocket = new Socket(host, port);
-            ctx.setUpstreamSocket(upstreamsocket);
+            Socket upstreamSocket;
+            if (ctx.isProxy()) {
+                upstreamSocket = new Socket(host, 1958);
+            } else {
+                upstreamSocket = new Socket(host, port);
+            }
+            ctx.setUpstreamSocket(upstreamSocket);
         } catch (IOException e) {
             System.err.println("Status 50: " + e.getMessage() + "\nI/O Error: " + e.getMessage());
             ctx.setError(e);
         }
-    }
+        }
 
     @Override
     public ClientState next(ClientContext ctx) {

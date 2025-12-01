@@ -32,9 +32,9 @@ public class Proxy {
         }
     }
 
-    private static void handleClient(Socket socket) {
-        try (InputStream in = socket.getInputStream();
-             OutputStream out = socket.getOutputStream()){
+    private static void handleClient(Socket downstreamSocket) {
+        try (InputStream in = downstreamSocket.getInputStream();
+             OutputStream out = downstreamSocket.getOutputStream()){
 
             try {
                 // Receive request from client
@@ -46,7 +46,7 @@ public class Proxy {
                 // Send Request to Server acting as client
                 // Replies to Client handled in ProxyRelayState
                 ClientContext ctx = new ClientContext(req.getUri());
-                ctx.setDownstreamSocket(socket);
+                ctx.setDownstreamSocket(downstreamSocket);
                 ctx.setProxy(true);
 
                 new ClientEngine(ctx).run();
@@ -54,10 +54,10 @@ public class Proxy {
                 System.err.println("Error connecting proxy to unknown host ");
                 new PermFailReply(43, "Error connecting proxy to unknown host " + e.getMessage()).format(out);
             } catch (ValidGeminiException e) {
-                System.err.println("Protocol error from " + socket.getInetAddress() + "-> " + e.getMessage());
+                System.err.println("Protocol error from " + downstreamSocket.getInetAddress() + "-> " + e.getMessage());
                 new TempFailReply(e.getStatusCode(), e.getMessage()).format(out);
             } catch (IOException e) {
-                System.err.println("I/O error on proxy from " + socket.getInetAddress() + "-> " + e.getMessage());
+                System.err.println("I/O error on proxy from " + downstreamSocket.getInetAddress() + "-> " + e.getMessage());
                 new TempFailReply(43, "Temporary server error on proxy").format(out);
             }
         } catch (IOException e) {
