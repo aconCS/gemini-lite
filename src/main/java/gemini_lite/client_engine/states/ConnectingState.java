@@ -57,7 +57,7 @@ public class ConnectingState implements ClientState{
         try {
             Socket upstreamSocket;
             if (ctx.isProxy()) {
-                upstreamSocket = new Socket(host, 1958);
+                upstreamSocket = new Socket(host, ctx.getURI().getPort());
             } else {
                 upstreamSocket = new Socket(host, port);
             }
