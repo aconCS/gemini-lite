@@ -2,6 +2,7 @@ package gemini_lite.client_engine.states;
 
 import gemini_lite.client_engine.ClientContext;
 import gemini_lite.io.exceptions.InvalidGeminiException;
+import gemini_lite.io.exceptions.ProxyException;
 import gemini_lite.io.exceptions.ValidGeminiException;
 
 import java.io.IOException;
@@ -64,7 +65,7 @@ public class ConnectingState implements ClientState{
         } catch (IOException e) {
             System.err.println("Status 50: " + e.getMessage() + "\nI/O Error: " + e.getMessage());
             if (ctx.isProxy()) {
-                ctx.setError(new ValidGeminiException(43,"Proxy failed to connect to server"));
+                ctx.setError(new ProxyException("Proxy failed to connect to server"));
             } else {
                 ctx.setError(e);
             }

@@ -20,8 +20,8 @@ public class Client {
             URI uri = new URI(urlString);
 
             ClientContext ctx = new ClientContext(uri);
-            ctx.setProxy(false);
             ctx.setUserInput(inputString);
+            ctx.setProxy(false);
 
             ClientEngine engine = new ClientEngine(ctx);
             engine.run();
@@ -32,6 +32,3 @@ public class Client {
 
     }
 }
-
-// 217eda854c535696e8923174578b23d9cac83473
-// 217eda854c535696e8923174578b23d9cac83473

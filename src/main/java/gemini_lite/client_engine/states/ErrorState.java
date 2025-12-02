@@ -2,8 +2,9 @@ package gemini_lite.client_engine.states;
 
 import gemini_lite.client_engine.ClientContext;
 import gemini_lite.io.Reply;
+import gemini_lite.io.exceptions.ProxyException;
 import gemini_lite.io.exceptions.ValidGeminiException;
-import gemini_lite.io.replies.PermFailReply;
+import gemini_lite.io.replies.TempFailReply;
 
 import java.io.IOException;
 
@@ -14,12 +15,11 @@ public class ErrorState implements ClientState {
     public void handle(ClientContext ctx) {
         if (ctx.isProxy()) {
             try {
-                int status = ((ValidGeminiException) ctx.getError()).getStatusCode();
-                if (status != 43){
-                    ctx.getReply().format(ctx.getDownstreamOut());
-                } else {
-                    Reply reply = new PermFailReply(43, "Host not found");
+                if (ctx.getError() instanceof ProxyException){
+                    Reply reply = new TempFailReply(43, ctx.getError().getMessage());
                     reply.format(ctx.getDownstreamOut());
+                } else {
+                    ctx.getReply().format(ctx.getDownstreamOut());
                 }
             } catch (IOException e) {
                 System.err.println("Error while formatting reply from proxy to client" + e.getMessage());
