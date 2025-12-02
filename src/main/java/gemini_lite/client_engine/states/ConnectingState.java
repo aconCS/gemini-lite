@@ -19,7 +19,7 @@ public class ConnectingState implements ClientState{
         String host;
         int port;
 
-        if(proxyEnv != null && !proxyEnv.isEmpty()) {
+        if(proxyEnv != null && !proxyEnv.isEmpty() && !ctx.isProxy()) {
             String[] parts = proxyEnv.split(":");
             if (parts.length != 2) {
                 ctx.setError(new ProxyException("Invalid GEMINI_LITE_PROXY formatting."));
@@ -57,7 +57,7 @@ public class ConnectingState implements ClientState{
         try {
             Socket upstreamSocket;
             if (ctx.isProxy()) {
-                upstreamSocket = new Socket(host, ctx.getURI().getPort());
+                upstreamSocket = new Socket(host, port);
             } else {
                 upstreamSocket = new Socket(host, port);
             }
