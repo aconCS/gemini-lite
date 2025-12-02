@@ -7,12 +7,14 @@ import gemini_lite.io.exceptions.ValidGeminiException;
 import gemini_lite.io.replies.TempFailReply;
 
 import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
 
 import static gemini_lite.client_engine.states.ClosedState.closeSockets;
 
 public class ErrorState implements ClientState {
     @Override
-    public void handle(ClientContext ctx) {
+    public void handle(ClientContext ctx){
         if (ctx.isProxy()) {
             try {
                 if (ctx.getError() instanceof ProxyException){
@@ -37,3 +39,7 @@ public class ErrorState implements ClientState {
     @Override
     public ClientState next(ClientContext ctx) { return null; }
 }
+// 1. Request of format: gemini-lite://localhost/cat.txt
+// 2. input = penis
+// Lets make method that modifies Request to this:
+// gemini-lite://localhost/cat.txt?penis
