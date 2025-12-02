@@ -17,7 +17,7 @@ public class ErrorState implements ClientState {
     public void handle(ClientContext ctx){
         if (ctx.isProxy()) {
             try {
-                if (ctx.getError() instanceof ProxyException){
+                if (!(ctx.getError() instanceof ValidGeminiException)){
                     Reply reply = new TempFailReply(43, ctx.getError().getMessage());
                     reply.format(ctx.getDownstreamOut());
                 } else if (ctx.getReply() != null) {

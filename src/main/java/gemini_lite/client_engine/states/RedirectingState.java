@@ -36,7 +36,6 @@ public class RedirectingState implements ClientState {
             ctx.incrementRedirect();
             visitedPaths.add(path);
             if (ctx.getRedirectCount() > MAX_REDIRECTS) {
-                // TODO: write unit test
                 Exception e = new IllegalStateException("Too many redirects.");
                 System.err.println(e.getMessage());
                 ctx.setError(e);
