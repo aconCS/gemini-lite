@@ -122,7 +122,10 @@ public abstract class Reply {
     }
 
     protected void writeHeader(OutputStream out) throws IOException {
-        String header = status + " " + (meta != null ? meta : "") + "\r\n";
+        String normalizedMeta = (meta != null ? meta : "")
+                .replace("\r", " ")
+                .replace("\n", "");
+        String header = status + " " + normalizedMeta + "\r\n";
         System.out.println("Sending header bytes: " + header);
         out.write(header.getBytes(StandardCharsets.UTF_8));
         out.flush();
