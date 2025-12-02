@@ -21,7 +21,6 @@ public class SuccessReply extends Reply {
         if (body != null && body.length > 0){
             out.write(body);
         }
-        out.flush();
     }
 
     @Override
