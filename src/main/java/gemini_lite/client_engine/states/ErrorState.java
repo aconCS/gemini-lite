@@ -21,11 +21,12 @@ public class ErrorState implements ClientState {
                     Reply reply = new TempFailReply(43, ctx.getError().getMessage());
                     reply.format(ctx.getDownstreamOut());
                 } else if (ctx.getReply() != null) {
-                        ctx.getReply().format(ctx.getDownstreamOut());
+                    ctx.getReply().format(ctx.getDownstreamOut());
                 }
             } catch (IOException e) {
                 System.err.println("Error while formatting reply from proxy to client" + e.getMessage());
             }
+            return;
         }
 
         closeSockets(ctx);

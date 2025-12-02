@@ -42,13 +42,13 @@ public abstract class Reply {
             prev = curr;
         }
 
+        if (headerBytes.size() == 0) {
+            throw new InvalidGeminiException("Empty header");
+        }
+
         // Check if currByte pointer has reached EOF
         if (curr == -1){
             throw new InvalidGeminiException("Missing CRLF sequence in reply: " + headerBytes.toString(StandardCharsets.UTF_8));
-        }
-
-        if (headerBytes.size() == 0) {
-            throw new InvalidGeminiException("Empty header");
         }
 
         // Validate Header

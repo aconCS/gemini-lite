@@ -22,7 +22,7 @@ public class ConnectingState implements ClientState{
         if(proxyEnv != null && !proxyEnv.isEmpty()) {
             String[] parts = proxyEnv.split(":");
             if (parts.length != 2) {
-                ctx.setError(new ValidGeminiException(43, "Invalid GEMINI_LITE_PROXY formatting."));
+                ctx.setError(new ProxyException("Invalid GEMINI_LITE_PROXY formatting."));
                 return;
             }
 
@@ -31,7 +31,7 @@ public class ConnectingState implements ClientState{
             try {
                 port = Integer.parseInt(parts[1]);
             } catch (NumberFormatException e) {
-                ctx.setError(new ValidGeminiException(43, "Invalid proxy port number formatting"));
+                ctx.setError(new ProxyException("Invalid proxy port number formatting"));
                 return;
             }
         } else {

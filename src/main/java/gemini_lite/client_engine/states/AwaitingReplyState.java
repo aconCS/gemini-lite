@@ -3,6 +3,7 @@ package gemini_lite.client_engine.states;
 import gemini_lite.client_engine.ClientContext;
 import gemini_lite.io.Reply;
 import gemini_lite.io.exceptions.InvalidGeminiException;
+import gemini_lite.io.exceptions.ProxyException;
 
 import java.io.IOException;
 

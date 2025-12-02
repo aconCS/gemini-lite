@@ -19,8 +19,16 @@ public class SuccessReply extends Reply {
     public void format(OutputStream out) throws IOException {
         writeHeader(out);
         if (body != null && body.length > 0){
-            out.write(body);
+            for (byte b : body) {
+                if (b == '\n') {
+                    out.write('\r');
+                    out.write('\n');
+                } else if (b != '\r') {
+                    out.write(b);
+                }
+            }
         }
+        out.flush();
     }
 
     @Override
