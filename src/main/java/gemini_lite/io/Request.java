@@ -1,5 +1,6 @@
 package gemini_lite.io;
 
+import gemini_lite.io.exceptions.InvalidGeminiException;
 import gemini_lite.io.exceptions.ValidGeminiException;
 
 import java.io.*;
@@ -39,6 +40,10 @@ public class Request implements Serializable {
 
                 byte[] data = buffer.toByteArray();
                 String uriString = new String(data, 0, data.length - 1, StandardCharsets.UTF_8);
+
+                if (uriString.startsWith("\uFEFF")) {
+                    throw new InvalidGeminiException("Header MUST NOT start with Byte Order Mark");
+                }
 
                 URI uri = URI.create(uriString);
                 validateURI(uri);
