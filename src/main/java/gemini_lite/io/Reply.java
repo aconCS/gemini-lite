@@ -2,6 +2,7 @@ package gemini_lite.io;
 
 import gemini_lite.io.exceptions.InvalidGeminiException;
 import gemini_lite.io.replies.*;
+import gemini_lite.util.ReplyUtils;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -104,6 +105,10 @@ public abstract class Reply {
                 bodyBytes.write(buf, 0, n);
             }
             bodyArray = bodyBytes.toByteArray();
+
+            if (!ReplyUtils.isValidMimeType(metadata)) {
+                throw new InvalidGeminiException("Reply mimetype is malformed");
+            }
         }
 
         return switch (category) {
