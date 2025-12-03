@@ -32,6 +32,10 @@ public abstract class Reply {
         int curr;
 
         while ((curr = in.read()) != -1) {
+            if (curr == '\r' && prev == ' ') {
+                throw new InvalidGeminiException("Metadata and CRLF sequence must not be separated by space");
+            }
+
             if (prev  == '\r' && curr == '\n') {
                 break;
             }
