@@ -33,6 +33,18 @@ public class Request implements Serializable {
         int curr;
 
         while ((curr = in.read()) != -1) {
+            if ((curr < 0x20 || curr > 0x7E) && curr != '\r' && curr != '\n') {
+                throw new ValidGeminiException(59, "Non-printable characters are not allowed");
+            }
+
+            if (curr == ' ') {
+                throw new ValidGeminiException(59, "Spaces not allowed in request");
+            }
+
+            if (buffer.size() >= 1024) {
+                throw new ValidGeminiException(59, "Request exceeds 1024 bytes");
+            }
+
             if (curr == '\n') {
                 if (prev != '\r'){
                     throw new ValidGeminiException(59, "Invalid line terminator: Expected CRLF");
@@ -47,12 +59,6 @@ public class Request implements Serializable {
 
                 URI uri = URI.create(uriString);
                 validateURI(uri);
-
-                // Ensure URI is smaller than 1024 bytes
-                int uriSize = buffer.size() - 1; // Exclude \r that was written in buffer
-                if (uriSize > 1024) {
-                    throw new ValidGeminiException(59, "Request exceeds 1024 bytes");
-                }
 
                 // Normalize empty path
                 if (uri.getPath() == null || uri.getPath().isEmpty()) {
@@ -91,6 +97,12 @@ public class Request implements Serializable {
         if (!"gemini-lite".equalsIgnoreCase(uri.getScheme())) {
             throw new ValidGeminiException( 59, "Invalid scheme (expected gemini-lite)");
         }
+
+        if (uri.getPort() < 0 || uri.getPort() > 65535) {
+            throw new ValidGeminiException( 59, "Invalid port number not allowed");
+        }
+
+
     }
 
     // Return absolute URI
