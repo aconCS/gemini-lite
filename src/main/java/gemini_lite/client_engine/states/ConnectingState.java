@@ -20,7 +20,7 @@ public class ConnectingState implements ClientState{
             ReplyUtils.validateURI(ctx.getURI());
         } catch (IOException e) {
             System.err.println("Attempted to send invalid URI " + e.getMessage());
-            ctx.setError(e);
+            ctx.setError(new InvalidGeminiException(e.getMessage()));
             return;
         }
 
