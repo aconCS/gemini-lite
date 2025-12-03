@@ -1,8 +1,12 @@
 package gemini_lite.client_engine.states;
 
 import gemini_lite.client_engine.ClientContext;
+import gemini_lite.io.exceptions.InvalidGeminiException;
+import gemini_lite.util.ReplyUtils;
 
+import java.io.IOException;
 import java.net.URI;
+import java.rmi.ServerError;
 import java.util.HashSet;
 
 public class RedirectingState implements ClientState {
@@ -31,6 +35,15 @@ public class RedirectingState implements ClientState {
         try {
             URI currURI = ctx.getURI();
             URI newURI = currURI.resolve(path);
+
+            try {
+                ReplyUtils.validateURI(newURI);
+            } catch (IOException e) {
+                System.err.println("Invalid redirect: " + e.getMessage());
+                ctx.setError(e);
+                return;
+            }
+
             ctx.setUri(newURI);
 
             ctx.incrementRedirect();

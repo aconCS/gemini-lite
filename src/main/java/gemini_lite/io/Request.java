@@ -42,7 +42,7 @@ public class Request implements Serializable {
                 String uriString = new String(data, 0, data.length - 1, StandardCharsets.UTF_8);
 
                 if (uriString.startsWith("\uFEFF")) {
-                    throw new ValidGeminiException(59, "Header MUST NOT start with Byte Order Mark");
+                    throw new ValidGeminiException(59, "URI MUST NOT start with Byte Order Mark");
                 }
 
                 URI uri = URI.create(uriString);
