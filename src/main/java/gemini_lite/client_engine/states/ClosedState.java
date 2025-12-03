@@ -6,7 +6,7 @@ public class ClosedState implements ClientState {
     @Override
     public void handle(ClientContext ctx) {
         closeSockets(ctx);
-        if (ctx.isProxy()) return;
+        if(ctx.isProxy()) return;
         System.exit(0);
     }
 
