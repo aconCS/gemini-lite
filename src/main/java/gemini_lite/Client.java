@@ -30,9 +30,9 @@ public class Client {
 
             ClientEngine engine = new ClientEngine(ctx);
             engine.run();
-        } catch (URISyntaxException e ){
+        } catch (URISyntaxException e ) {
             System.err.println("Invalid URL " + e.getMessage());
             System.exit(1);
-
+        }
     }
 }
