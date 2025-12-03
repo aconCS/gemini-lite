@@ -40,6 +40,10 @@ public abstract class Reply {
                 throw new InvalidGeminiException("Illegal LF sequence in header");
             }
 
+            if (prev == '\r') {
+                throw new InvalidGeminiException("Illegal CR sequence in header");
+            }
+
             if (prev != -1) {
                 headerBytes.write(prev);
             }
