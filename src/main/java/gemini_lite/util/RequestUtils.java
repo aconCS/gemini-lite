@@ -53,9 +53,7 @@ public class RequestUtils {
         if (oldURI == null) return null;
         return new URI(
                 oldURI.getScheme(),
-                null,
-                oldURI.getHost(),
-                oldURI.getPort(),
+                oldURI.getAuthority(),
                 oldURI.getPath(),
                 oldURI.getQuery(),
                 null
