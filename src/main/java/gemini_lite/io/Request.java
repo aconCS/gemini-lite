@@ -57,7 +57,13 @@ public class Request implements Serializable {
                     throw new ValidGeminiException(59, "URI MUST NOT start with Byte Order Mark");
                 }
 
-                URI uri = URI.create(uriString);
+                URI uri;
+                try {
+                     uri = URI.create(uriString);
+                } catch (IllegalArgumentException e) {
+                    throw new ValidGeminiException(59,"Illegal character in URI");
+                }
+
                 validateURI(uri);
 
                 // Normalize empty path
@@ -96,6 +102,10 @@ public class Request implements Serializable {
 
         if (!"gemini-lite".equalsIgnoreCase(uri.getScheme())) {
             throw new ValidGeminiException( 59, "Invalid scheme (expected gemini-lite)");
+        }
+
+        if(uri.getHost() == null ){
+            throw new ValidGeminiException(59, "URI must contain host");
         }
 
         String authority = uri.getAuthority();
