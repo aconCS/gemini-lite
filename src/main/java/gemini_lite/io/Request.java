@@ -98,11 +98,21 @@ public class Request implements Serializable {
             throw new ValidGeminiException( 59, "Invalid scheme (expected gemini-lite)");
         }
 
-        if (uri.getPort() < 0 || uri.getPort() > 65535) {
-            throw new ValidGeminiException( 59, "Invalid port number not allowed");
+        String authority = uri.getAuthority();
+        if (authority != null && authority.contains(":")) {
+            String portString = authority.substring(authority.lastIndexOf(":") + 1);
+
+            if (!portString.isEmpty()) {
+                if(!portString.matches("\\d+")) {
+                    throw new ValidGeminiException(59, "Port must be integer");
+                }
+
+                int port = Integer.parseInt(portString);
+                if (port < 1 || port > 65535) {
+                    throw new ValidGeminiException(59, "Port number out of range");
+                }
+            }
         }
-
-
     }
 
     // Return absolute URI
