@@ -42,10 +42,6 @@ public class Request implements Serializable {
                 throw new ValidGeminiException(59, "Spaces not allowed in request");
             }
 
-            if (buffer.size() > 1024) {
-                throw new ValidGeminiException(59, "Request exceeds 1024 bytes");
-            }
-
             if (curr == '\n') {
                 if (prev != '\r'){
                     throw new ValidGeminiException(59, "Invalid line terminator: Expected CRLF");
@@ -76,6 +72,10 @@ public class Request implements Serializable {
                     }
                 }
                 return new Request(uri);
+            }
+
+            if (buffer.size() > 1024) {
+                throw new ValidGeminiException(59, "Request exceeds 1024 bytes");
             }
 
             buffer.write(curr);
