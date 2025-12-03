@@ -1,6 +1,7 @@
 package gemini_lite.io;
 
 import gemini_lite.io.exceptions.InvalidGeminiException;
+import gemini_lite.io.exceptions.ValidGeminiException;
 import gemini_lite.io.replies.*;
 import gemini_lite.util.ReplyUtils;
 
@@ -32,6 +33,10 @@ public abstract class Reply {
         int curr;
 
         while ((curr = in.read()) != -1) {
+            if ((curr < 0x20 || curr > 0x7E) && curr != '\r' && curr != '\n') {
+                throw new ValidGeminiException(59, "Non-printable characters are not allowed");
+            }
+
             if (curr == '\r' && prev == ' ') {
                 throw new InvalidGeminiException("Metadata and CRLF sequence must not be separated by space");
             }
