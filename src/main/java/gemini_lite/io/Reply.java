@@ -33,8 +33,8 @@ public abstract class Reply {
         int curr;
 
         while ((curr = in.read()) != -1) {
-            if ((curr < 0x20 || curr > 0x7E) && curr != '\r' && curr != '\n') {
-                throw new ValidGeminiException(59, "Non-printable characters are not allowed");
+            if (ReplyUtils.isControlCharacter(curr)) {
+                throw new InvalidGeminiException("Control character not allowed in header");
             }
 
             if (curr == '\r' && prev == ' ') {

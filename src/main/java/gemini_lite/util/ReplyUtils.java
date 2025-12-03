@@ -53,4 +53,9 @@ public class ReplyUtils {
         InputStream stream = new ByteArrayInputStream(validURI.getBytes());
         Request.parse(stream);
     }
+
+    public static boolean isControlCharacter(int b) {
+        return ((b >= 0x00 && b <= 0x1F) || b == 0x7F)
+                && b != '\r' && b != '\n';
+    }
 }
