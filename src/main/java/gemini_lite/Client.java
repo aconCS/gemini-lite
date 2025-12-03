@@ -4,6 +4,8 @@ import gemini_lite.client_engine.ClientContext;
 import gemini_lite.client_engine.ClientEngine;
 import gemini_lite.io.exceptions.InvalidGeminiException;
 import gemini_lite.util.ReplyUtils;
+import gemini_lite.util.RequestHandler;
+import gemini_lite.util.RequestUtils;
 
 import java.io.IOException;
 import java.net.URI;
@@ -22,7 +24,7 @@ public class Client {
         String inputString = args.length > 1 ? args[1] : null;
 
         try {
-            URI uri = new URI(urlString);
+            URI uri = RequestUtils.normalizeURI(new URI(urlString));
 
             ClientContext ctx = new ClientContext(uri);
             ctx.setUserInput(inputString);
