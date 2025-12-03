@@ -41,10 +41,15 @@ public class ReplyUtils {
                 if (key.isEmpty() || value.isEmpty()) return false;
 
                 if (!key.matches(pattern)) return false;
-                if (!value.matches(pattern)) return false;
+
+                if (value.startsWith("\"") && value.endsWith("\"")) {
+                    String inner = value.substring(1, value.length()-1);
+                    if (inner.contains("\"")) return false;
+                } else {
+                    if (!value.matches(pattern)) return false;
+                }
             }
         }
-
         return true;
     }
 
