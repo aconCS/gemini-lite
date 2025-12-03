@@ -2,8 +2,13 @@ package gemini_lite;
 
 import gemini_lite.client_engine.ClientContext;
 import gemini_lite.client_engine.ClientEngine;
+import gemini_lite.io.exceptions.InvalidGeminiException;
+import gemini_lite.util.ReplyUtils;
+
+import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.rmi.ServerError;
 
 public class Client {
 
@@ -19,6 +24,8 @@ public class Client {
         try {
             URI uri = new URI(urlString);
 
+            ReplyUtils.validateURI(uri);
+
             ClientContext ctx = new ClientContext(uri);
             ctx.setUserInput(inputString);
             ctx.setProxy(false);
@@ -27,6 +34,12 @@ public class Client {
             engine.run();
         } catch (URISyntaxException e ){
             System.err.println("Invalid URL " + e.getMessage());
+            System.exit(1);
+        } catch (InvalidGeminiException e) {
+            System.err.println("Invalid Syntax Exception: " + e.getMessage());
+            System.exit(1);
+        } catch (IOException e) {
+            System.err.println("I/O Exception while parsing URI." + e.getMessage());
             System.exit(1);
         }
 

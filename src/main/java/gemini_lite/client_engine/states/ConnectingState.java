@@ -4,6 +4,7 @@ import gemini_lite.client_engine.ClientContext;
 import gemini_lite.io.exceptions.InvalidGeminiException;
 import gemini_lite.io.exceptions.ProxyException;
 import gemini_lite.io.exceptions.ValidGeminiException;
+import gemini_lite.util.ReplyUtils;
 
 import java.io.IOException;
 import java.net.Socket;
@@ -15,6 +16,7 @@ public class ConnectingState implements ClientState{
 
     @Override
     public void handle(ClientContext ctx) {
+
         String proxyEnv = System.getenv("GEMINI_LITE_PROXY");
         String host;
         int port;
