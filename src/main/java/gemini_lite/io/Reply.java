@@ -93,15 +93,8 @@ public abstract class Reply {
 
         int category = status / 10;
 
-        byte[] bodyArray = new byte[0];
-
         if (metadata.isEmpty()) {
-            if (category == 1) {
-                throw new InvalidGeminiException("Missing prompt in input reply");
-            }
-            if (category == 2) {
-                throw new InvalidGeminiException("Missing mimetype in success reply");
-            }
+            throw new InvalidGeminiException("Missing metadata in reply");
         }
 
         for (char c : metadata.toCharArray()) {
@@ -115,12 +108,15 @@ public abstract class Reply {
             throw new InvalidGeminiException("Reply metadata must not exceed 1024 bytes");
         }
 
+
         ByteArrayOutputStream bodyBytes = new ByteArrayOutputStream();
         byte[] buf = new byte[1024];
         int n;
         while ((n = in.read(buf)) != -1) {
             bodyBytes.write(buf, 0, n);
         }
+
+        byte[] bodyArray;
         bodyArray = bodyBytes.toByteArray();
 
         if (category == 2 && !ReplyUtils.isValidMimeType(metadata)) {
