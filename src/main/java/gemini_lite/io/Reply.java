@@ -103,18 +103,20 @@ public abstract class Reply {
             throw new InvalidGeminiException("Reply metadata must not exceed 1024 bytes");
         }
 
-        if (category == 2){
-            ByteArrayOutputStream bodyBytes = new ByteArrayOutputStream();
-            byte[] buf = new byte[1024];
-            int n;
-            while ((n = in.read(buf)) != -1) {
-                bodyBytes.write(buf, 0, n);
-            }
-            bodyArray = bodyBytes.toByteArray();
+        ByteArrayOutputStream bodyBytes = new ByteArrayOutputStream();
+        byte[] buf = new byte[1024];
+        int n;
+        while ((n = in.read(buf)) != -1) {
+            bodyBytes.write(buf, 0, n);
+        }
+        bodyArray = bodyBytes.toByteArray();
 
-            if (!ReplyUtils.isValidMimeType(metadata)) {
-                throw new InvalidGeminiException("Reply mimetype is malformed");
-            }
+        if (category == 2 && !ReplyUtils.isValidMimeType(metadata)) {
+            throw new InvalidGeminiException("Reply mimetype is malformed");
+        }
+
+        if (category != 2 && bodyArray.length!=0) {
+            throw new InvalidGeminiException("Body included in a non-success reply");
         }
 
         return switch (category) {

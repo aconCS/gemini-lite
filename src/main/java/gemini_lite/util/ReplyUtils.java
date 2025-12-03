@@ -1,10 +1,8 @@
 package gemini_lite.util;
 
 import gemini_lite.io.Request;
-import gemini_lite.io.exceptions.InvalidGeminiException;
 
 import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -15,16 +13,24 @@ public class ReplyUtils {
         if (meta == null || meta.isEmpty()) return false;
         if (!meta.contains("/")) return false;
 
-        String[] types = meta.split("\\s+");
+        String[] parts = meta.split(";", 2);
 
-        for (String type: types) {
-            if (types.length >= 2 && !type.endsWith(";")) return false;
+        String mime = parts[0].trim();
+        if(!mime.contains("/")) return false;
 
-            String[] parts = type.split("/", 2);
-            if (parts.length != 2) return false;
+        String[] mimeParts = mime.split("/", 2);
+        if (mimeParts.length != 2) return false;
 
-            if (!parts[0].matches("[a-zA-Z0-9.+-]+")) return false;
-            if (!parts[1].matches("[a-zA-Z0-9.+-]+")) return false;
+        String pattern = "[A-Za-z0-9!#$&^_.+-]+";
+        if (!mimeParts[0].matches(pattern)) return false; // type
+        if (!mimeParts[1].matches(pattern)) return false;
+
+        if (parts.length > 1) {
+            String params = parts[1];
+            for (char c : params.toCharArray()) {
+                if (c == '\r' || c == '\n') return false;
+                if (c >= 0x80 && c <= 0x9F) return false;
+            }
         }
 
         return true;
