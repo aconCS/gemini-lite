@@ -2,6 +2,7 @@ package gemini_lite.io;
 
 import gemini_lite.io.exceptions.InvalidGeminiException;
 import gemini_lite.io.exceptions.ValidGeminiException;
+import gemini_lite.util.RequestUtils;
 
 import java.io.*;
 import java.net.URI;
@@ -41,7 +42,7 @@ public class Request implements Serializable {
                 throw new ValidGeminiException(59, "Spaces not allowed in request");
             }
 
-            if (buffer.size() >= 1024) {
+            if (buffer.size() > 1024) {
                 throw new ValidGeminiException(59, "Request exceeds 1024 bytes");
             }
 
@@ -64,7 +65,7 @@ public class Request implements Serializable {
                     throw new ValidGeminiException(59,"Illegal character in URI");
                 }
 
-                validateURI(uri);
+                RequestUtils.validateURI(uri);
 
                 // Normalize empty path
                 if (uri.getPath() == null || uri.getPath().isEmpty()) {
@@ -81,48 +82,6 @@ public class Request implements Serializable {
             prev = curr;
         }
         throw new ValidGeminiException(59, "Missing CRLF sequence");
-    }
-
-    /**
-     * Validates URI based on Gemini's constraints
-     * <p></p>
-     * 1. MUST reject requests with URI exceeding 1024 bytes.
-     * 2. MUST reject request with userinfo option.
-     * 3. MUST NOT send fragment as part of request.
-     * 4. Ensure gemini scheme is being used.
-     * @param uri URI to be validated
-     */
-    private static void validateURI (URI uri) throws ValidGeminiException {
-        if (uri.getUserInfo() != null) {
-            throw new ValidGeminiException(59, "URI must not contain userinfo");
-        }
-        if (uri.getFragment() != null) {
-            throw new ValidGeminiException(59, "URI must not contain fragment");
-        }
-
-        if (!"gemini-lite".equalsIgnoreCase(uri.getScheme())) {
-            throw new ValidGeminiException( 59, "Invalid scheme (expected gemini-lite)");
-        }
-
-        if(uri.getHost() == null ){
-            throw new ValidGeminiException(59, "URI must contain host");
-        }
-
-        String authority = uri.getAuthority();
-        if (authority != null && authority.contains(":")) {
-            String portString = authority.substring(authority.lastIndexOf(":") + 1);
-
-            if (!portString.isEmpty()) {
-                if(!portString.matches("\\d+")) {
-                    throw new ValidGeminiException(59, "Port must be integer");
-                }
-
-                int port = Integer.parseInt(portString);
-                if (port < 1 || port > 65535) {
-                    throw new ValidGeminiException(59, "Port number out of range");
-                }
-            }
-        }
     }
 
     // Return absolute URI

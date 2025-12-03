@@ -75,6 +75,10 @@ public abstract class Reply {
             throw new InvalidGeminiException("Header is too short");
         }
 
+        if (!header.matches("^\\d{2} [^\\s].*")) {
+            throw new InvalidGeminiException("Status and metadata MUST be seperated by ONE space");
+        }
+
         String[] parts = header.split(" ",2);
 
         String statusString = parts[0];

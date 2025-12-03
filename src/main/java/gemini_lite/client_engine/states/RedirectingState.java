@@ -1,6 +1,7 @@
 package gemini_lite.client_engine.states;
 
 import gemini_lite.client_engine.ClientContext;
+import gemini_lite.util.RequestUtils;
 
 import java.net.URI;
 import java.util.HashSet;
@@ -29,19 +30,9 @@ public class RedirectingState implements ClientState {
 
         try {
             URI currURI = ctx.getURI();
-            URI normalizedURI = currURI.resolve(path);
+            URI normalizedURI = RequestUtils.normalizeURI(currURI.resolve(path));
 
-            URI newURI = new URI(
-                    normalizedURI.getScheme(),
-                    null,
-                    normalizedURI.getHost(),
-                    normalizedURI.getPort(),
-                    normalizedURI.getPath(),
-                    normalizedURI.getQuery(),
-                    null
-            );
-
-            ctx.setUri(newURI);
+            ctx.setUri(normalizedURI);
 
             ctx.incrementRedirect();
             visitedPaths.add(path);
