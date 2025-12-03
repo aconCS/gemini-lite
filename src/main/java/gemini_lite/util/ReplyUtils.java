@@ -22,14 +22,26 @@ public class ReplyUtils {
         if (mimeParts.length != 2) return false;
 
         String pattern = "[A-Za-z0-9!#$&^_.+-]+";
-        if (!mimeParts[0].matches(pattern)) return false; // type
-        if (!mimeParts[1].matches(pattern)) return false;
+        if (!mimeParts[0].matches(pattern) || mimeParts[0].isEmpty()) return false; // type
+        if (!mimeParts[1].matches(pattern) || mimeParts[1].isEmpty()) return false;
 
         if (parts.length > 1) {
-            String params = parts[1];
-            for (char c : params.toCharArray()) {
-                if (c == '\r' || c == '\n') return false;
-                if (c >= 0x80 && c <= 0x9F) return false;
+            String[] params = parts[1].split(";");
+
+            for (String param : params) {
+                param = param.trim();
+                if(param.isEmpty()) return false;
+
+                String[] keyValue = param.split("=", 2);
+                if (keyValue.length != 2) return false;
+
+                String key = keyValue[0].trim();
+                String value = keyValue[1].trim();
+
+                if (key.isEmpty() || value.isEmpty()) return false;
+
+                if (!key.matches(pattern)) return false;
+                if (!value.matches(pattern)) return false;
             }
         }
 

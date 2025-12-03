@@ -93,7 +93,7 @@ public abstract class Reply {
 
         int category = status / 10;
 
-        if (metadata.isEmpty()) {
+        if (metadata.isEmpty() && category != 50) {
             throw new InvalidGeminiException("Missing metadata in reply");
         }
 
