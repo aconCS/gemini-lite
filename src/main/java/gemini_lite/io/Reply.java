@@ -72,7 +72,13 @@ public abstract class Reply {
             throw new InvalidGeminiException("Invalid status code format. Expected format (1-5 DIGIT), e.g. '20'");
         }
 
-        int status = Integer.parseInt(statusString);
+        int status;
+        try {
+             status = Integer.parseInt(statusString);
+        } catch (NumberFormatException e) {
+            throw new RuntimeException(e);
+        }
+
         int category = status / 10;
 
         byte[] bodyArray = new byte[0];

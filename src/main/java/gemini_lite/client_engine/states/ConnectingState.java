@@ -50,7 +50,7 @@ public class ConnectingState implements ClientState{
 
             if (host == null){
                 System.err.println("Invalid Gemini URL: " + uri + ". Host not found");
-                ctx.setError(new ValidGeminiException(59, "Host not found"));
+                ctx.setError(new InvalidGeminiException("Host not found"));
                 return;
             }
         }
