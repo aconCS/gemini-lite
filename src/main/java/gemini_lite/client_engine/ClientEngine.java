@@ -3,6 +3,7 @@ package gemini_lite.client_engine;
 import gemini_lite.client_engine.states.ClientState;
 import gemini_lite.client_engine.states.ClosedState;
 import gemini_lite.client_engine.states.ConnectingState;
+import gemini_lite.client_engine.states.ErrorState;
 
 public class ClientEngine {
     private final ClientContext ctx;
@@ -14,7 +15,7 @@ public class ClientEngine {
     }
 
     public void run(){
-        while(!(currState instanceof ClosedState)){
+        while(!(currState instanceof ClosedState) && !(currState instanceof ErrorState)){
             currState.handle(ctx);
             currState = currState.next(ctx);
         }

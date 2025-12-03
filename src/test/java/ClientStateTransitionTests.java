@@ -1,8 +1,10 @@
 import gemini_lite.client_engine.ClientContext;
 import gemini_lite.client_engine.states.*;
+import gemini_lite.io.Reply;
 import gemini_lite.io.replies.InputReply;
 import gemini_lite.io.replies.RedirectReply;
 import gemini_lite.io.replies.SuccessReply;
+import gemini_lite.io.replies.TempFailReply;
 import org.junit.jupiter.api.Test;
 
 import java.net.URI;
@@ -48,6 +50,7 @@ public class ClientStateTransitionTests {
     public void AwaitingReplyTransition() throws Exception{
         ClientState state = new AwaitingReplyState();
         ClientContext ctx = new ClientContext(new URI("gemini-lite://localhost/"));
+        ctx.setReply(new TempFailReply(10, "ignore"));
 
         assertEquals(ProcessingReplyState.class, state.next(ctx).getClass());
     }
