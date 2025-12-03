@@ -18,7 +18,6 @@ public class RedirectingState implements ClientState {
         String path = ctx.getReply().getMeta();
 
         if (visitedPaths.contains(path)){
-            // TODO: Write unit test for this
             Exception e = new IllegalStateException("Loop detected while redirecting");
             System.err.println(e.getMessage());
             ctx.setError(e);
@@ -35,14 +34,6 @@ public class RedirectingState implements ClientState {
         try {
             URI currURI = ctx.getURI();
             URI newURI = currURI.resolve(path);
-
-            try {
-                ReplyUtils.validateURI(newURI);
-            } catch (IOException e) {
-                System.err.println("Invalid redirect: " + e.getMessage());
-                ctx.setError(e);
-                return;
-            }
 
             ctx.setUri(newURI);
 

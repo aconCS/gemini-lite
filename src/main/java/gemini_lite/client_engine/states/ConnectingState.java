@@ -16,6 +16,13 @@ public class ConnectingState implements ClientState{
 
     @Override
     public void handle(ClientContext ctx) {
+        try {
+            ReplyUtils.validateURI(ctx.getURI());
+        } catch (IOException e) {
+            System.err.println("Attempted to send invalid URI " + e.getMessage());
+            ctx.setError(e);
+            return;
+        }
 
         String proxyEnv = System.getenv("GEMINI_LITE_PROXY");
         String host;

@@ -31,7 +31,7 @@ public class ReplyUtils {
     }
 
     public static void validateURI(URI uri) throws IOException {
-        String validURI = uri.toString();
+        String validURI = uri.toString() + "\r\n";
         InputStream stream = new ByteArrayInputStream(validURI.getBytes());
         Request.parse(stream);
     }

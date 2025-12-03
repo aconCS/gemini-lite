@@ -24,8 +24,6 @@ public class Client {
         try {
             URI uri = new URI(urlString);
 
-            ReplyUtils.validateURI(uri);
-
             ClientContext ctx = new ClientContext(uri);
             ctx.setUserInput(inputString);
             ctx.setProxy(false);
@@ -35,13 +33,6 @@ public class Client {
         } catch (URISyntaxException e ){
             System.err.println("Invalid URL " + e.getMessage());
             System.exit(1);
-        } catch (InvalidGeminiException e) {
-            System.err.println("Invalid Syntax Exception: " + e.getMessage());
-            System.exit(1);
-        } catch (IOException e) {
-            System.err.println("I/O Exception while parsing URI." + e.getMessage());
-            System.exit(1);
-        }
 
     }
 }
