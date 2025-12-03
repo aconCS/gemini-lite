@@ -36,6 +36,10 @@ public abstract class Reply {
                 break;
             }
 
+            if (curr == '\n') {
+                throw new InvalidGeminiException("Illegal LF sequence in header");
+            }
+
             if (prev != -1) {
                 headerBytes.write(prev);
             }
