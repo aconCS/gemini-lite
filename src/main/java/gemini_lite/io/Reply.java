@@ -75,7 +75,7 @@ public abstract class Reply {
             throw new InvalidGeminiException("Header is too short");
         }
 
-        String[] parts = header.split("\\s+",2);
+        String[] parts = header.split(" ",2);
 
         String statusString = parts[0];
         String metadata = parts.length < 2 ?  "" : parts[1];
