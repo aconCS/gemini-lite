@@ -31,7 +31,6 @@ public class ProxyRelayState implements ClientState {
     @Override
     public ClientState next(ClientContext ctx) {
         if (ctx.hasError()) return new ErrorState();
-        if (ctx.getReply().getStatus()/10 == 1) return new AwaitingReplyState();
 
         return new ClosedState();
     }
