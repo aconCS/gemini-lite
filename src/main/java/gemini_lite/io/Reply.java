@@ -80,7 +80,7 @@ public abstract class Reply {
             throw new InvalidGeminiException("Header is too short");
         }
 
-        if (!header.matches("^\\d{2} [^\\s].*")) {
+        if (!header.matches("^\\d{2}(?: \\S.*)?$")) {
             throw new InvalidGeminiException("Status and metadata MUST be seperated by ONE space");
         }
 
