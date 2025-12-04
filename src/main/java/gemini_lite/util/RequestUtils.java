@@ -33,19 +33,22 @@ public class RequestUtils {
         }
 
         String authority = uri.getAuthority();
-        if (authority != null && authority.contains(":")) {
-            String portString = authority.substring(authority.lastIndexOf(":") + 1);
+        int port = uri.getPort();
 
-            if (!portString.isEmpty()) {
-                if(!portString.matches("\\d+")) {
-                    throw new ValidGeminiException(59, "Port must be integer");
-                }
+        if (authority != null) {
+            int colIndex = authority.lastIndexOf(":");
 
-                int port = Integer.parseInt(portString);
-                if (port < 1 || port > 65535) {
+            if (colIndex != -1 && colIndex < authority.length() -1) {
+                String portString = authority.substring(colIndex + 1);
+
+                if ("-1".equals(portString)) {
                     throw new ValidGeminiException(59, "Port number out of range");
                 }
             }
+        }
+
+        if (port != -1 && (port < 1 || port > 65535)) {
+            throw new ValidGeminiException(59, "Port number out of range");
         }
     }
 

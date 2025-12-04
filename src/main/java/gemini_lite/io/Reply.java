@@ -95,7 +95,7 @@ public abstract class Reply {
         try {
              status = Integer.parseInt(statusString);
         } catch (NumberFormatException e) {
-            throw new RuntimeException(e);
+            throw new InvalidGeminiException("Invalid status code format. Expected format (1-5 DIGIT), e.g. '20'");
         }
 
         int category = status / 10;
