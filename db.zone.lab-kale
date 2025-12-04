@@ -1,0 +1,17 @@
+@       IN      SOA     ns1.keys.curry.lab-kale. hostmaster.keys.curry.lab-kale. (
+                            1         ; Serial
+                            10         ; Refresh
+                            10         ; Retry
+                            10         ; Expire
+                            10 )       ; Negative Cache TTL
+;
+@       IN      NS      ns1.keys.curry.lab-kale.
+; change 1.2.3.4 to ip address of pi
+ns1     IN      A       10.1.0.112
+
+gemini.keys.curry.lab-kale. IN A 10.1.0.103
+hello.keys.curry.lab-kale. IN TXT "Hello world!"
+
+andreas.keys.curry.lab-kale IN A 10.1.2.145
+idean.keys.curry.lab-kale IN A 10.1.1.62
+alexandre.keys.curry.lab-kale IN A 10.1.2.185

@@ -1,0 +1,123 @@
+Microsoft Windows [Version 10.0.26100.6899]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\acon>ssh pi0013@pi0013.kale
+pi0013@pi0013.kale's password:
+Permission denied, please try again.
+pi0013@pi0013.kale's password:
+Linux pi0013 6.6.31+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.6.31-1+rpt1 (2024-05-29) aarch64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Thu Nov 20 12:43:23 2025 from 10.1.2.145
+pi0013@pi0013:~ $ dig -t ns lab-kale
+
+; <<>> DiG 9.18.41-1~deb12u1-Debian <<>> -t ns lab-kale
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 315
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 2
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 7e859921acb0518501000000691eff7c5922d5ab68db0693 (good)
+;; QUESTION SECTION:
+;lab-kale.                      IN      NS
+
+;; ANSWER SECTION:
+lab-kale.               10      IN      NS      ns1.lab-kale.
+
+;; ADDITIONAL SECTION:
+ns1.lab-kale.           10      IN      A       10.1.0.100
+
+;; Query time: 199 msec
+;; SERVER: 10.1.0.1#53(10.1.0.1) (UDP)
+;; WHEN: Thu Nov 20 12:46:04 CET 2025
+;; MSG SIZE  rcvd: 99
+
+pi0013@pi0013:~ $ dig ns1.lab-kale
+
+; <<>> DiG 9.18.41-1~deb12u1-Debian <<>> ns1.lab-kale
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 45842
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: f63abe2438d18b2b01000000691eff8acb46d0b4b94f4dc6 (good)
+;; QUESTION SECTION:
+;ns1.lab-kale.                  IN      A
+
+;; ANSWER SECTION:
+ns1.lab-kale.           10      IN      A       10.1.0.100
+
+;; Query time: 1163 msec
+;; SERVER: 10.1.0.1#53(10.1.0.1) (UDP)
+;; WHEN: Thu Nov 20 12:46:18 CET 2025
+;; MSG SIZE  rcvd: 85
+
+pi0013@pi0013:~ $ dig @10.1.0.100 keys.curry.lab-kale
+
+; <<>> DiG 9.18.41-1~deb12u1-Debian <<>> @10.1.0.100 keys.curry.lab-kale
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 53997
+;; flags: qr rd; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 2
+;; WARNING: recursion requested but not available
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: ca679db17f31ec4601000000691effb2be7ff745b22351d9 (good)
+;; QUESTION SECTION:
+;keys.curry.lab-kale.           IN      A
+
+;; AUTHORITY SECTION:
+curry.lab-kale.         10      IN      NS      ns1.curry.lab-kale.
+
+;; ADDITIONAL SECTION:
+ns1.curry.lab-kale.     10      IN      A       10.1.0.103
+
+;; Query time: 87 msec
+;; SERVER: 10.1.0.100#53(10.1.0.100) (UDP)
+;; WHEN: Thu Nov 20 12:46:58 CET 2025
+;; MSG SIZE  rcvd: 110
+
+pi0013@pi0013:~ $ dig @10.1.0.103 ns1.curry.lab-kale
+
+; <<>> DiG 9.18.41-1~deb12u1-Debian <<>> @10.1.0.103 ns1.curry.lab-kale
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 22661
+;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+;; WARNING: recursion requested but not available
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 32678d2bbe62faa801000000691effc5d2ea9ef95c5e8f21 (good)
+;; QUESTION SECTION:
+;ns1.curry.lab-kale.            IN      A
+
+;; ANSWER SECTION:
+ns1.curry.lab-kale.     10      IN      A       10.1.0.103
+
+;; Query time: 7 msec
+;; SERVER: 10.1.0.103#53(10.1.0.103) (UDP)
+;; WHEN: Thu Nov 20 12:47:17 CET 2025
+;; MSG SIZE  rcvd: 91
+
+pi0013@pi0013:~ $ dig -t ns lab-kale
+Broadcast message from root@pi0013 on pts/3 (Thu 2025-11-20 12:52:34 CET):
+
+The system will power off now!
+
+Connection to pi0013.kale closed by remote host.
+Connection to pi0013.kale closed.
+
+C:\Users\acon>

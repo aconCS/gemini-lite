@@ -1,0 +1,4 @@
+zone "keys.curry.lab-kale" {
+type primary;
+file "/var/lib/bind/db.zone.lab-kale";
+};
