@@ -20,6 +20,11 @@ public class ConnectingState implements ClientState{
             ReplyUtils.validateURI(ctx.getURI());
         } catch (IOException e) {
             System.err.println("Attempted to send invalid URI " + e.getMessage());
+
+            if(ctx.isProxy()) {
+                ctx.setError(new ProxyException("Malformed request" + e.getMessage()));
+                return;
+            }
             ctx.setError(new InvalidGeminiException(e.getMessage()));
             return;
         }
@@ -40,7 +45,7 @@ public class ConnectingState implements ClientState{
             try {
                 port = Integer.parseInt(parts[1]);
             } catch (NumberFormatException e) {
-                ctx.setError(new ProxyException("Invalid proxy port number formatting"));
+                ctx.setError(new ProxyException("Invalid proxy port number formatting" + e.getMessage()));
                 return;
             }
         } else {
