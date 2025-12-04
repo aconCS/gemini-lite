@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.io.InputStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
  * Unit tests regarding the validity of the server's reply generation
@@ -18,23 +19,36 @@ public class ReplyTests {
     @Test
     // Keep reply as received
     public void EncodedReply(){
+        String encodedReply = "30 gemini-lite://localhost/%C0%AFevil\\r\\n";
 
+        Reply reply = null;
+        try {
+            InputStream inStream = new ByteArrayInputStream(encodedReply.getBytes());
+            reply = Reply.parse(inStream);
+        } catch (Exception _) {}
+
+        assertNotNull(reply);
+        assertEquals(encodedReply, reply.toString());
     }
 
     @Test
     // Parse simple input reply
-    public void SimpleInputParser() throws IOException {
+    public void SimpleInputParser() {
         String simpleReply = "11 Password required\r\n";
 
-        InputStream inStream = new ByteArrayInputStream(simpleReply.getBytes());
-        Reply reply = Reply.parse(inStream);
+        Reply reply = null;
+        try {
+            InputStream inStream = new ByteArrayInputStream(simpleReply.getBytes());
+            reply = Reply.parse(inStream);
+        } catch (Exception _) {}
 
+        assertNotNull(reply);
         assertEquals(simpleReply, reply.toString());
     }
 
     @Test
     // Parse emojis
-    public void EmojiParse() throws IOException {
+    public void EmojiParse(){
         String emojiReply = "50 😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎" +
                 "😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎" +
                 "😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎😎" +
@@ -44,10 +58,9 @@ public class ReplyTests {
         try {
             InputStream inStream = new ByteArrayInputStream(emojiReply.getBytes());
             reply = Reply.parse(inStream);
-        } catch (Exception ignore) {
-            throw ignore;
-        }
+        } catch (Exception _) {}
 
+        assertNotNull(reply);
         assertEquals(emojiReply, reply.toString());
     }
 

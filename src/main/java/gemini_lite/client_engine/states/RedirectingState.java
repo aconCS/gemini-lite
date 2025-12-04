@@ -30,9 +30,14 @@ public class RedirectingState implements ClientState {
 
         try {
             URI currURI = ctx.getURI();
-            URI normalizedURI = RequestUtils.normalizeURI(currURI.resolve(path));
+            URI uri;
+            if (!ctx.isProxy()) {
+                uri = RequestUtils.normalizeURI(currURI.resolve(path));
+            } else {
+                uri = currURI.resolve(path);
+            }
 
-            ctx.setUri(normalizedURI);
+            ctx.setUri(uri);
 
             ctx.incrementRedirect();
             visitedPaths.add(path);
