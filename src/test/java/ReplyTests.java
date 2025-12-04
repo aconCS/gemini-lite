@@ -19,13 +19,15 @@ public class ReplyTests {
     @Test
     // Keep reply as received
     public void EncodedReply(){
-        String encodedReply = "30 gemini-lite://localhost/%C0%AFevil\\r\\n";
+        String encodedReply = "30 gemini-lite://localhost/%C0%AFevil\r\n";
 
         Reply reply = null;
         try {
             InputStream inStream = new ByteArrayInputStream(encodedReply.getBytes());
             reply = Reply.parse(inStream);
-        } catch (Exception _) {}
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
 
         assertNotNull(reply);
         assertEquals(encodedReply, reply.toString());
@@ -40,7 +42,9 @@ public class ReplyTests {
         try {
             InputStream inStream = new ByteArrayInputStream(simpleReply.getBytes());
             reply = Reply.parse(inStream);
-        } catch (Exception _) {}
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
 
         assertNotNull(reply);
         assertEquals(simpleReply, reply.toString());
@@ -58,7 +62,9 @@ public class ReplyTests {
         try {
             InputStream inStream = new ByteArrayInputStream(emojiReply.getBytes());
             reply = Reply.parse(inStream);
-        } catch (Exception _) {}
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
 
         assertNotNull(reply);
         assertEquals(emojiReply, reply.toString());
