@@ -16,6 +16,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class ReplyTests {
 
     @Test
+    // Keep reply as received
+    public void EncodedReply(){
+
+    }
+
+    @Test
     // Parse simple input reply
     public void SimpleInputParser() throws IOException {
         String simpleReply = "11 Password required\r\n";

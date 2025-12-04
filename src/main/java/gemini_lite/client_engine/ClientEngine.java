@@ -14,7 +14,7 @@ public class ClientEngine {
     }
 
     public void run(){
-        while(!(currState instanceof ClosedState)){
+        while(currState != null){
             currState.handle(ctx);
             currState = currState.next(ctx);
         }
