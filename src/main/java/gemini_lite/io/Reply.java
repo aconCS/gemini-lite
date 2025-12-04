@@ -80,9 +80,7 @@ public abstract class Reply {
             throw new InvalidGeminiException("Header is too short");
         }
 
-        if (!header.matches("^\\d{2}(?: \\S.*)?$")) {
-            throw new InvalidGeminiException("Status and metadata MUST be seperated by ONE space");
-        }
+
 
         String[] parts = header.split(" ",2);
 
@@ -101,6 +99,10 @@ public abstract class Reply {
         }
 
         int category = status / 10;
+
+        if (!header.matches("^\\d{2}(?: \\S.*)?$") && category != 1) {
+            throw new InvalidGeminiException("Status and metadata MUST be seperated by ONE space");
+        }
 
         if (metadata.isEmpty() && category != 5) {
             throw new InvalidGeminiException("Missing metadata in reply");
