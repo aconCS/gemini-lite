@@ -17,14 +17,9 @@ public class ConnectingState implements ClientState{
     @Override
     public void handle(ClientContext ctx) {
         try {
-            ReplyUtils.validateURI(ctx.getURI());
+            if (!ctx.isProxy()) ReplyUtils.validateURI(ctx.getURI());
         } catch (IOException e) {
             System.err.println("Attempted to send invalid URI " + e.getMessage());
-
-            if(ctx.isProxy()) {
-                ctx.setError(new ProxyException("Malformed request" + e.getMessage()));
-                return;
-            }
             ctx.setError(new InvalidGeminiException(e.getMessage()));
             return;
         }

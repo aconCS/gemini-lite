@@ -6,6 +6,7 @@ import gemini_lite.io.Request;
 import gemini_lite.io.exceptions.ValidGeminiException;
 import gemini_lite.io.replies.PermFailReply;
 import gemini_lite.io.replies.TempFailReply;
+import gemini_lite.util.RequestUtils;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -39,6 +40,7 @@ public class Proxy {
             try {
                 // Receive request from client
                 Request req = Request.parse(in);
+                RequestUtils.validateURI(req.getUri());
                 System.out.println("Incoming Request -> " + req);
 
                 InetAddress _ = InetAddress.getByName(req.getUri().getHost());
