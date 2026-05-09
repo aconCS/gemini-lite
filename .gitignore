@@ -1,3 +1,10 @@
 /target/
 /.vscode/
 /.idea/
+REPORT.md
+# Lab exercise files
+*_session.txt
+*_trace.txt
+*_fetched.*
+db.zone.*
+named.conf.*

@@ -1,93 +1,215 @@
-# bcs2110-project
+# Gemini Lite Protocol Implementation
 
+A complete Java implementation of the **Gemini Lite** protocol — a lightweight, TCP-based alternative to HTTP — featuring a command-line client, a multi-threaded file-serving server, and a transparent intermediating proxy.
 
+Course: BCS2110, Maastricht University  
+Author: Andreas Constantinou
 
-## Getting started
+---
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Architecture
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+The client and proxy are built around a **State Machine (FSM)** design pattern:
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.maastrichtuniversity.nl/I6389371/bcs2110-project.git
-git branch -M main
-git push -uf origin main
+User Input → CONNECTING → SENDING_REQUEST → AWAITING_REPLY
+                                                  ↓
+                                         PROCESSING_REPLY
+                                                  ↓
+                    ┌──────────────────────────────┼──────────────────────────────┐
+                    ↓                              ↓                              ↓
+            Status 1x (10-19)              Status 2x (20-29)              Status 3x (30-39)
+            AWAITING_INPUT                DISPLAYING_CONTENT              REDIRECTING
+                    ↓                              ↓                              ↓
+            SENDING_REQUEST                CLOSED → Exit                 CONNECTING (loop)
+                    ↑                                                
+            Status 44 (Slow Down)                                      
+            CONNECTING (exponential backoff)                           
+                                                                       
+            Status 4x/5x (Errors) → ERROR → Exit                       
 ```
 
-## Integrate with your tools
+All shared state is held in a `ClientContext` object (URI, sockets, reply, redirect count, backoff timer, proxy flag), enabling the same state machine to power both the client and the proxy with minimal duplication.
 
-- [ ] [Set up project integrations](https://gitlab.maastrichtuniversity.nl/I6389371/bcs2110-project/-/settings/integrations)
+---
 
-## Collaborate with your team
+## Features
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### Client
+- Parses `gemini-lite://` URIs with strict validation (no userinfo, no fragment, 1024-byte limit)
+- Connects via TCP (default port `1958`, configurable via URI or `GEMINI_LITE_PROXY` env var)
+- Handles all Gemini Lite reply types:
+  - **Input (10-19):** Prompts user for input with password masking support
+  - **Success (20-29):** Streams response body to stdout
+  - **Redirect (30-39):** Follows redirects (max 5, with loop detection)
+  - **Slow Down (44):** Retries with exponential backoff
+  - **Errors (4x, 5x):** Exits with appropriate status code
 
-## Test and Deploy
+### Server
+- Multi-threaded — one thread per client connection
+- Serves files from a configurable filesystem root directory
+- MIME type detection: `.gmi` → `text/gemini`, others use `Files.probeContentType()` with `application/octet-stream` fallback
+- Directory listing in Gemtext format (`=> filename` links)
+- Path traversal protection — rejects requests attempting to escape the root directory
 
-Use the built-in continuous integration in GitLab.
+### Proxy
+- Transparent relaying — handles redirections and slow-down responses just as the client does
+- Returns status code **43** (proxy error) for:
+  - Unreachable upstream servers
+  - Connection resets or drops
+  - Malformed or invalid upstream responses
+  - Timeouts
+  - Internal I/O failures
+- Environment-variable-based proxy configuration (`GEMINI_LITE_PROXY`)
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### Load Testing
 
-***
+| File Size   | p50 Latency | p99 Latency | Throughput      |
+|-------------|-------------|-------------|-----------------|
+| 64 B        | 3 ms        | 113 ms      | 5,766 B/s       |
+| 1 KB        | 3 ms        | 4 ms        | 371,071 B/s     |
+| 128 KB      | 3 ms        | 4 ms        | 39,723,333 B/s  |
+| 100 MB      | 155 ms      | 283 ms      | 624,896,395 B/s |
 
-# Editing this README
+---
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## Build & Install
 
-## Suggestions for a good README
+**Prerequisites:** Java 23+, Apache Maven
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+```bash
+git clone https://gitlab.maastrichtuniversity.nl/I6389371/bcs2110-project.git
+cd bcs2110-project
+mvn clean package
+```
 
-## Name
-Choose a self-explaining name for your project.
+The compiled JAR will be at `target/bcs2110-2025.jar`.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+---
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Client
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+```bash
+java -cp target/bcs2110-2025.jar gemini_lite.Client <URL> [<input>]
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+- `<URL>` — A `gemini-lite://` URI. Scheme must be `gemini-lite://`, userinfo and fragments are forbidden.
+- `[<input>]` — Optional input string (for status 10-19 replies that prompt the user).
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+**Examples:**
+```bash
+# Fetch a file
+java -cp target/bcs2110-2025.jar gemini_lite.Client gemini-lite://localhost:1958/index.gmi
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+# Fetch with a query string
+java -cp target/bcs2110-2025.jar gemini_lite.Client "gemini-lite://localhost/search?q=hello"
+```
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### Server
+
+```bash
+java -cp target/bcs2110-2025.jar gemini_lite.Server <directory> [<port>]
+```
+
+- `<directory>` — Path to the directory to serve (required).
+- `[<port>]` — Port to listen on (default: `1958`).
+
+**Example:**
+```bash
+java -cp target/bcs2110-2025.jar gemini_lite.Server src/main/resources/root 1958
+```
+
+### Proxy
+
+```bash
+java -cp target/bcs2110-2025.jar gemini_lite.Proxy [<port>]
+```
+
+- `[<port>]` — Port to listen on (default: `9999`).
+
+Configure clients to route through the proxy by setting the environment variable:
+```bash
+export GEMINI_LITE_PROXY=localhost:9999
+```
+
+**Example:**
+```bash
+java -cp target/bcs2110-2025.jar gemini_lite.Proxy 9999
+```
+
+---
+
+## Project Structure
+
+```
+src/main/java/gemini_lite/
+├── Client.java                   # Client entry point
+├── Server.java                   # Server entry point
+├── Proxy.java                    # Proxy entry point
+├── client_engine/
+│   ├── ClientEngine.java         # FSM runner (loops through states)
+│   ├── ClientContext.java        # Shared state object
+│   └── states/
+│       ├── ClientState.java          # State interface
+│       ├── ConnectingState.java      # TCP socket connection
+│       ├── SendingRequestState.java  # Format and send Request
+│       ├── AwaitingReplyState.java   # Parse Reply from server
+│       ├── ProcessingReplyState.java # Route to next state based on status
+│       ├── AwaitingInputState.java   # Prompt user for input
+│       ├── DisplayingContentState.java # Dump body to stdout
+│       ├── RedirectingState.java     # Follow redirect
+│       ├── ProxyRelayState.java      # Relay reply to downstream client
+│       ├── ClosedState.java          # Close sockets, exit
+│       └── ErrorState.java           # Handle errors, exit
+├── io/
+│   ├── Request.java              # Request model
+│   ├── Reply.java                # Reply model (status + meta + body)
+│   ├── replies/                  # Status-specific reply subtypes
+│   └── exceptions/               # Custom exception hierarchy
+└── util/
+    ├── RequestUtils.java         # URI validation
+    ├── ReplyUtils.java           # MIME validation, control char detection
+    ├── RequestHandler.java       # Request handling interface
+    └── FileSystemRequestHandler.java # Filesystem-backed handler
+```
+
+---
+
+## Testing
+
+Run the unit test suite with:
+
+```bash
+mvn test
+```
+
+Tests cover:
+- **Request parsing** — valid URIs, long URIs, userinfo, fragments, path normalization
+- **Reply parsing** — encoded replies, input replies, emoji handling
+- **URI behavior** — Java URI edge cases
+- **Client context** — input encoding, state transitions
+- **State machine transitions** — correctness of all FSM paths
+
+The repository also includes 9 custom integration test cases in [`test-cases.json`](test-cases.json) (3 client, 4 server, 2 proxy) covering edge cases like unrecognized MIME parameters, query string redirects, path traversal attacks, and proxy error reporting.
+
+---
+
+## Technologies
+
+| Category            | Tools & Libraries                                      |
+|---------------------|--------------------------------------------------------|
+| Language            | Java 23                                                |
+| Build system        | Apache Maven                                           |
+| Testing             | JUnit Jupiter 5.11.3                                   |
+| Networking          | TCP sockets (`java.net.Socket`, `java.net.ServerSocket`) |
+| Concurrency         | Java threads (one per client connection)               |
+| Design pattern      | State Machine (FSM)                                    |
+| Security            | Path traversal prevention, URI validation, input sanitization |
+
+---
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+This project is an academic assignment for BCS2110 at Maastricht University.
